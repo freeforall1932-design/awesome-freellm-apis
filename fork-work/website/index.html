@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free LLM APIs — unified directory</title>
+  <meta name="description" content="One place for free LLM API providers: free tiers, rate limits, sign-up requirements, base URLs, daily status, guides and free AI apps. Merges free-llm.com and freellm.net.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top">◆ Free LLM APIs</a>
+    <nav>
+      <a href="#providers">Providers</a>
+      <a href="#guides">Guides</a>
+      <a href="#apps">Apps</a>
+      <a href="#tools">Tools</a>
+      <a href="#sources">Sources</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="top">
+    <p class="eyebrow">Free LLM APIs · updated daily</p>
+    <h1>Every free LLM API, <span>in one place</span></h1>
+    <p class="lede">Compare free tiers, rate limits, sign-up requirements and base URLs from two independent directories: <strong>free-llm.com</strong> and <strong>freellm.net</strong>. Use a free plan, then fall back to the next when it runs out.</p>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <main>
+    <section id="providers" class="block">
+      <div class="block-head">
+        <h2>Providers</h2>
+        <p>Filter by how the free tier works, what sign-up it needs, and where the data came from.</p>
+      </div>
+      <div class="filters">
+        <input id="q" type="search" placeholder="Search name, model or base URL…" aria-label="Search providers">
+        <select id="tier" aria-label="Free tier type">
+          <option value="all">Any free tier</option>
+          <option value="truly_free">Renewable / permanent free</option>
+          <option value="trial_credits">Trial credits only</option>
+          <option value="none">Not classified (freellm.net only)</option>
+        </select>
+        <select id="signup" aria-label="Sign-up requirement">
+          <option value="all">Any sign-up</option>
+          <option value="nocard">No card or phone</option>
+          <option value="phone">Phone verification</option>
+          <option value="card">Credit card</option>
+        </select>
+        <select id="source" aria-label="Data source">
+          <option value="all">Both sources</option>
+          <option value="both">Listed on both</option>
+          <option value="free-llm.com">free-llm.com only</option>
+          <option value="freellm.net">freellm.net only</option>
+        </select>
+        <select id="sort" aria-label="Sort">
+          <option value="name">Sort: name</option>
+          <option value="models">Sort: most models</option>
+          <option value="status">Sort: live status first</option>
+        </select>
+      </div>
+      <p class="count" id="count"></p>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section id="guides" class="block alt">
+      <div class="block-head">
+        <h2>Guides</h2>
+        <p>Read-only index of the free-llm.com guides. Each title opens the full article.</p>
+      </div>
+      <div class="guide-highlights">
+        <article class="card highlight">
+          <span class="badge green">Ultimate guide</span>
+          <h3><a href="https://free-llm.com/guides/ultimate-free-llm-api-guide" target="_blank" rel="noopener">Every free LLM API in 2026: free tiers and trial credits</a></h3>
+          <ul>
+            <li>The guide separates <strong>renewing free tiers</strong> (62 hosted APIs) from <strong>one-time trial credits</strong> (30 more). Only renewing tiers can run a project for months.</li>
+            <li>Start with Google AI Studio, Groq and OpenRouter: no card, and together they cover long documents, speed and variety.</li>
+            <li>No single free tier is large. Two or three keys behind a router go much further than one.</li>
+            <li>Check who reads your prompts before using a free tier, never put keys in public repos, and keep a paid fallback for anything customers rely on.</li>
+          </ul>
+        </article>
+        <article class="card highlight">
+          <span class="badge red">Closed offers</span>
+          <h3>Free offers that no longer give free access</h3>
+          <p>The guide also tracks providers that ended their free access in late December 2026, for example OakLM, Novita AI, Cerebrium, CheapLLM and Hyperbolic. Check the status before you build on a provider.</p>
+          <a href="https://free-llm.com/changelog?only=goneprov" target="_blank" rel="noopener">Full history in the changelog →</a>
+        </article>
+      </div>
+      <div class="guide-groups" id="guideGroups"></div>
+    </section>
+
+    <section id="apps" class="block">
+      <div class="block-head">
+        <h2>Free AI apps</h2>
+        <p>Ten small apps that run on free LLM APIs only. Each one is a single short file with no paid key.</p>
+      </div>
+      <div class="grid apps" id="apps-grid"></div>
+    </section>
+
+    <section id="tools" class="block alt">
+      <div class="block-head">
+        <h2>Tools and integrations</h2>
+        <p>Pick the one that fits how you work.</p>
+      </div>
+      <div class="grid tools">
+        <a class="card tool" href="https://free-llm.com/router" target="_blank" rel="noopener">
+          <span class="badge blue">Router</span>
+          <h3>Free-LLM Router</h3>
+          <p>Runs on your computer. Puts every free key behind one OpenAI- and Anthropic-compatible address and switches provider when one runs out of quota. Keys stay on your machine.</p>
+        </a>
+        <a class="card tool" href="https://github.com/nejib1/Free-LLM/tree/main/skills/free-llm-apis" target="_blank" rel="noopener">
+          <span class="badge blue">Agent Skill</span>
+          <h3>free-llm-apis skill</h3>
+          <p>An Agent Skill that lets Claude and other agents recommend free providers, base URLs and model IDs.</p>
+        </a>
+        <a class="card tool" href="https://github.com/nejib1/Free-LLM/tree/main/code-examples" target="_blank" rel="noopener">
+          <span class="badge blue">Code examples</span>
+          <h3>Ready-to-run snippets</h3>
+          <p>A Python, JavaScript and curl example for each provider, plus setups for Claude Code, Cursor, Codex, OpenCode and 16 frameworks such as LangChain, LlamaIndex and n8n.</p>
+        </a>
+        <a class="card tool" href="../free-llm-com/data/providers.json" target="_blank" rel="noopener">
+          <span class="badge blue">JSON feed</span>
+          <h3>Whole dataset as JSON</h3>
+          <p>The free-llm.com catalog (101 providers, 578 models) in one MIT-licensed file, rebuilt nightly.</p>
+        </a>
+        <a class="card tool" href="https://freellm.net/free-llm-api-status" target="_blank" rel="noopener">
+          <span class="badge blue">Live status</span>
+          <h3>freellm.net status dashboard</h3>
+          <p>Daily protocol checks for the upstream awesome list providers, with latency and rate-limit comparisons.</p>
+        </a>
+        <a class="card tool" href="https://github.com/open-free-llm-api/awesome-freellm-apis" target="_blank" rel="noopener">
+          <span class="badge blue">Awesome list</span>
+          <h3>awesome-freellm-apis</h3>
+          <p>The curated upstream list of free LLM APIs, with READMEs in seven languages and a daily sync from freellm.net.</p>
+        </a>
+      </div>
+    </section>
+
+    <section id="sources" class="block">
+      <div class="block-head">
+        <h2>Sources and attribution</h2>
+      </div>
+      <div class="sources">
+        <div class="card">
+          <h3>free-llm.com</h3>
+          <p>Independent directory by Free-LLM. 101 providers and 578 models, checked against each provider's own pages and API every day.</p>
+          <p><a href="https://free-llm.com" target="_blank" rel="noopener">free-llm.com</a> · <a href="https://github.com/nejib1/Free-LLM" target="_blank" rel="noopener">GitHub: nejib1/Free-LLM</a> · MIT</p>
+        </div>
+        <div class="card">
+          <h3>freellm.net</h3>
+          <p>The site behind the upstream repository <code>open-free-llm-api/awesome-freellm-apis</code>. Daily live probes for 21 providers.</p>
+          <p><a href="https://freellm.net" target="_blank" rel="noopener">freellm.net</a> · <a href="https://github.com/open-free-llm-api/awesome-freellm-apis" target="_blank" rel="noopener">GitHub: open-free-llm-api/awesome-freellm-apis</a> · MIT</p>
+        </div>
+        <div class="card">
+          <h3>Are they the same site?</h3>
+          <p><strong>No.</strong> They are two independent projects with different owners, catalogs and domains. This page merges both. Where a provider appears on both sites, both sources are shown.</p>
+        </div>
+      </div>
+      <p class="fine" id="generated"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Free-tier information changes often. Confirm limits on the provider's own site before you build on them. This page is an independent index and is not affiliated with any provider.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
