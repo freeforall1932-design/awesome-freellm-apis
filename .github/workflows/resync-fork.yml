@@ -114,5 +114,10 @@ jobs:
             echo "## Resync complete"
             echo "- Backup branch: \`$BACKUP\` (delete it later once satisfied)"
             echo "- main now = upstream/main + restored fork-work/ (related history — 'Sync fork' works again)"
+            if [ "${REBUILD:-true}" = "true" ]; then
+              echo "- Unified website data was rebuilt from upstream's new status.json and included in the restore commit."
+            else
+              echo "- Rebuild was off: run the 'Rebuild unified website data' workflow to refresh the catalogue."
+            fi
           } >> "$GITHUB_STEP_SUMMARY"
           echo "Done. Fork main now mirrors upstream history again."

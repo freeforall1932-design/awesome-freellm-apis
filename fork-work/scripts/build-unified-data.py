@@ -39,6 +39,7 @@ ALIASES = {
     "groq": "groq-cloud",                        # Groq vs GroqCloud
     "ovhcloud-ai-endpoints": "ovh-ai",           # OVHcloud AI Endpoints vs OVH AI Endpoints
     "z-ai-zhipu-ai": "z-ai",                     # Z AI (Zhipu AI) vs Z.AI (GLM)
+    "amd": "amd-radeon-cloud-china",             # upstream's newest provider (Dec 28 status.json)
 }
 
 SIGNUP_LABELS = {
@@ -280,7 +281,8 @@ def write_overlap(path, meta, matched, a_only, b_only):
     lines.append("  hosted API vs local app; kept as separate unified entries.")
     lines.append("- **Z.AI (GLM)** (both) vs **Zhipu BigModel (China)** (free-llm.com only) — international vs China endpoints.")
     lines.append("- **AMD Radeon Cloud** appears in upstream's newest status.json (`amd`, Dec 28) and on free-llm.com")
-    lines.append("  as `amd-radeon-cloud-china` — will match automatically once this fork resyncs from upstream.")
+    lines.append("  as `amd-radeon-cloud-china` — matched via the `amd` → `amd-radeon-cloud-china` alias in `ALIASES`")
+    lines.append("  once this fork resyncs from upstream (its Dec 28 status.json also drops Perch AI, Grok (xAI) and Cline).")
     lines.append("")
     path.write_text("\n".join(lines), encoding="utf-8")
 

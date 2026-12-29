@@ -48,6 +48,43 @@ which is what the folder rule below guarantees.
 > Alternative: delete the fork and re-fork from upstream, then copy this
 > `fork-work/` folder in. The reset above is simpler and keeps the fork URL.
 
+### Click-to-run instead of a terminal (pick one)
+
+**A. GitHub Actions button — fully click-driven, no local clone needed.**
+The workflows at repo-root `.github/workflows/` (the §2 exception — GitHub
+only runs workflows from that path on the default branch, so they cannot live
+in `fork-work/`) give you **Run workflow** buttons:
+
+1. Merge the PR that adds the workflows (so they exist on `main` — GitHub
+   only shows `workflow_dispatch` workflows from the default branch).
+2. Repo → **Actions** tab → **“Resync fork from upstream”** → **Run workflow**.
+3. First run: mode = `dry_run` → read the log/summary. Second run:
+   mode = `apply` + type `RESET_MAIN_TO_UPSTREAM` → Run (leave **rebuild**
+   on). The job pushes a `backup-before-resync-<timestamp>` branch, resets
+   `main` to `upstream/main`, restores `fork-work/` + the workflows from the
+   backup, runs `scripts/build-unified-data.py` against upstream's **new**
+   root `status.json`, and force-pushes it all as one additive commit.
+   `fork-work/` survives and the history is related again, so “Sync fork”
+   works from then on.
+
+   Later, after any normal “Sync fork” update, refresh just the catalogue
+   with the companion workflow **“Rebuild unified website data”**
+   (`.github/workflows/rebuild-unified-data.yml`): Actions → Run workflow →
+   it re-runs the builder and commits the regenerated `website/data.js`,
+   `website/data/providers.json` and `research/provider-overlap.md` to
+   `main` (or reports “no changes”).
+
+**B. Double-click launchers in `scripts/`** (needs a local **clone** with Git
+installed — a downloaded ZIP has no `.git` and cannot push):
+`run-resync-Windows.bat` (double-click) · `run-resync-macOS.command`
+(right-click → Open the first time). Both just call the script above with
+`--apply` and pause so you can read the output.
+
+**C. Browser terminal (Codespaces):** on the repo page, **Code ▾ → Codespaces →
+Create codespace on `main`**, then paste
+`bash fork-work/scripts/resync-fork-from-upstream.sh --apply` and type
+`REPLACE_MAIN` when asked. No local Git setup needed.
+
 ---
 
 ## 2. Who owns what at the repo root (upstream-synced — do not edit)
@@ -63,7 +100,7 @@ updates. Run `scripts/check-sync-blockers.sh` before committing to catch this.
 | `assets/provider-logos-marquee.svg` | Upstream bot | Logo marquee used in READMEs |
 | `code-examples/claude-code.md`, `codex.md`, `cursor.md` | Upstream | Tool setup guides |
 | `CONTRIBUTING.md`, `LICENSE`, `.github/FUNDING.yml`, `.github/ISSUE_TEMPLATE/*`, `.github/PULL_REQUEST_TEMPLATE.md` | Upstream repo | Community files (the bot pushes from outside GitHub Actions — upstream has no workflows) |
-| `.github/workflows/resync-fork.yml` | **Fork exception** (only root addition) | Click-to-run resync (§1A). GitHub only discovers workflows at this exact path on `main`, and the bot's file list never includes `.github/workflows/`, so it cannot block a sync; the workflow restores itself after a reset. |
+| `.github/workflows/resync-fork.yml`, `.github/workflows/rebuild-unified-data.yml` | **Fork exception** (only root additions) | Click-to-run resync (§1A) + click-to-run catalogue rebuild (builder only, no reset). GitHub only discovers workflows at this exact path on `main`, and the bot's file list never includes `.github/workflows/`, so they cannot block a sync; the resync workflow restores them after a reset. |
 
 ---
 

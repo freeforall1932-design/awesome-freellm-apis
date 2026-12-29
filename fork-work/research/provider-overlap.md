@@ -145,4 +145,5 @@ Related-but-separate entries worth knowing about:
   hosted API vs local app; kept as separate unified entries.
 - **Z.AI (GLM)** (both) vs **Zhipu BigModel (China)** (free-llm.com only) — international vs China endpoints.
 - **AMD Radeon Cloud** appears in upstream's newest status.json (`amd`, Dec 28) and on free-llm.com
-  as `amd-radeon-cloud-china` — will match automatically once this fork resyncs from upstream.
+  as `amd-radeon-cloud-china` — matched via the `amd` → `amd-radeon-cloud-china` alias in `ALIASES`
+  once this fork resyncs from upstream (its Dec 28 status.json also drops Perch AI, Grok (xAI) and Cline).
