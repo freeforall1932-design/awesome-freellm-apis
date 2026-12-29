@@ -1,7 +1,7 @@
 {
   "meta": {
     "generated_at": "2026-12-29",
-    "repo_snapshot_date": "2026-12-13",
+    "repo_snapshot_date": "2026-12-28",
     "free_llm_com_snapshot_date": "2026-12-28",
     "sources": [
       {
@@ -10,9 +10,9 @@
         "site": "https://freellm.net",
         "github": "https://github.com/open-free-llm-api/awesome-freellm-apis",
         "fork": "https://github.com/freeforall1932-design/awesome-freellm-apis",
-        "providers": 23,
-        "models": 296,
-        "snapshot": "2026-12-13"
+        "providers": 21,
+        "models": 256,
+        "snapshot": "2026-12-28"
       },
       {
         "id": "free-llm.com",
@@ -25,11 +25,46 @@
       }
     ],
     "stats": {
-      "unified_providers": 110,
-      "matched": 14,
-      "repo_only": 9,
-      "free_llm_com_only": 87,
+      "unified_providers": 107,
+      "matched": 15,
+      "repo_only": 6,
+      "free_llm_com_only": 86,
       "local_tools": 9
+    },
+    "status_history": {
+      "snapshots": [
+        "2026-11-28",
+        "2026-11-29",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06",
+        "2026-12-07",
+        "2026-12-08",
+        "2026-12-09",
+        "2026-12-10",
+        "2026-12-11",
+        "2026-12-12",
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-16",
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-19",
+        "2026-12-20",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28"
+      ],
+      "points": 682
     }
   },
   "providers": [
@@ -52,7 +87,7 @@
         "OpenAI Chat Completions",
         "OpenAI Responses"
       ],
-      "status_repo": "Operational",
+      "status_repo": "Degraded",
       "verified_free_llm_com": false,
       "models_count_repo": 6,
       "models_count_free_llm_com": 4,
@@ -121,7 +156,7 @@
       "protocols": [
         "Aion REST API (not OpenAI-compatible)"
       ],
-      "status_repo": "Operational",
+      "status_repo": "Unverified",
       "verified_free_llm_com": true,
       "models_count_repo": 4,
       "models_count_free_llm_com": 3,
@@ -165,6 +200,96 @@
       "needs": []
     },
     {
+      "slug": "amd-radeon-cloud-china",
+      "name": "AMD Radeon Cloud",
+      "in_repo": true,
+      "in_free_llm_com": true,
+      "type": "API",
+      "category": "renewable",
+      "free_tier": "truly_free",
+      "signup_requirement": "phone_verification",
+      "signup_label": "Phone verification",
+      "limits_text": "20 RPM per account, 30 RPM per API key, 120 RPM per IP, 8 concurrent requests per key · Daily cap in points (pts), per account; resets 00:00 UTC+8",
+      "rate_limit": "20 RPM per account, 30 RPM per API key, 120 RPM per IP, 8 concurrent requests per key",
+      "daily_limit": "Daily cap in points (pts), per account; resets 00:00 UTC+8",
+      "credits": null,
+      "tagline": "AMD Radeon Cloud Token Factory (CN .cn) — daily free credits, no card.",
+      "protocols": [
+        "OpenAI-compatible (Chat Completions & Embeddings) and Anthropic-compatible"
+      ],
+      "status_repo": "Unverified",
+      "verified_free_llm_com": true,
+      "models_count_repo": 15,
+      "models_count_free_llm_com": 7,
+      "models_count": 15,
+      "top_models": [
+        "GLM-5.3-Flash",
+        "MiMo-V2.6-Flash",
+        "Qwen3.8-Flash-Next",
+        "DeepSeek-V4.1-Flash"
+      ],
+      "models": [
+        {
+          "id": "GLM-5.3-Flash",
+          "name": "GLM-5.3-Flash",
+          "context": "See provider",
+          "vision": true,
+          "kind": "chat"
+        },
+        {
+          "id": "MiMo-V2.6-Flash",
+          "name": "MiMo-V2.6-Flash",
+          "context": "See provider",
+          "vision": true,
+          "kind": "chat"
+        },
+        {
+          "id": "Qwen3.8-Flash-Next",
+          "name": "Qwen3.8-Flash-Next",
+          "context": "See provider",
+          "vision": false,
+          "kind": "chat"
+        },
+        {
+          "id": "DeepSeek-V4.1-Flash",
+          "name": "DeepSeek-V4.1-Flash",
+          "context": "See provider",
+          "vision": true,
+          "kind": "chat"
+        },
+        {
+          "id": "MiniCPM-V-4.7-35B-A3B",
+          "name": "MiniCPM-V-4.7-35B-A3B",
+          "context": "See provider",
+          "vision": true,
+          "kind": "chat"
+        },
+        {
+          "id": "Gemma-4-31B-IT",
+          "name": "Gemma-4-31B-IT",
+          "context": "See provider",
+          "vision": true,
+          "kind": "chat"
+        },
+        {
+          "id": "Qwen3.8-27B",
+          "name": "Qwen3.8-27B",
+          "context": "See provider",
+          "vision": true,
+          "kind": "chat"
+        }
+      ],
+      "max_context_tokens": 1048576,
+      "max_context_label": "1M",
+      "base_url": "https://developer.amd.com.cn/radeon/api/v1",
+      "key_url": "https://developer.amd.com.cn/radeon/tokenfactory",
+      "page_url": "https://free-llm.com/provider/amd-radeon-cloud-china",
+      "website": "https://developer.amd.com.cn/radeon/tokenfactory",
+      "openai_compatible": true,
+      "anonymous_key": false,
+      "needs": []
+    },
+    {
       "slug": "cloudflare-workers-ai",
       "name": "Cloudflare Workers AI",
       "in_repo": true,
@@ -178,16 +303,16 @@
       "rate_limit": "300 requests/minute on text models, 720 on speech and images, 3,000 on embeddings",
       "daily_limit": "10,000 neurons/day",
       "credits": null,
-      "tagline": "Edge AI inference — 10,000 neurons/day, 50+ models.",
+      "tagline": "Edge AI inference — 10,000 neurons/day free tier on open models.",
       "protocols": [
         "Cloudflare Workers AI native run",
         "OpenAI Chat Completions"
       ],
       "status_repo": "Operational",
       "verified_free_llm_com": true,
-      "models_count_repo": 24,
+      "models_count_repo": 25,
       "models_count_free_llm_com": 17,
-      "models_count": 24,
+      "models_count": 25,
       "top_models": [
         "EuroLLM 9B",
         "Apertus v1.5 8B",
@@ -345,7 +470,7 @@
       "protocols": [
         "OpenAI SDK-compatible (Chat Completions v2)"
       ],
-      "status_repo": "Operational",
+      "status_repo": "Unverified",
       "verified_free_llm_com": true,
       "models_count_repo": 10,
       "models_count_free_llm_com": 11,
@@ -463,7 +588,7 @@
       "protocols": [
         "OpenAI Compatible"
       ],
-      "status_repo": "Operational",
+      "status_repo": "Unverified",
       "verified_free_llm_com": true,
       "models_count_repo": 4,
       "models_count_free_llm_com": 3,
@@ -525,11 +650,11 @@
         "Google Gemini native generateContent",
         "OpenAI Chat Completions"
       ],
-      "status_repo": "Operational",
+      "status_repo": "Degraded",
       "verified_free_llm_com": true,
-      "models_count_repo": 14,
+      "models_count_repo": 15,
       "models_count_free_llm_com": 9,
-      "models_count": 14,
+      "models_count": 15,
       "top_models": [
         "Gemini 3.8 Flash",
         "Gemma 4 26B A4B IT",
@@ -713,11 +838,11 @@
       "protocols": [
         "OpenAI SDK-compatible (Chat Completions)"
       ],
-      "status_repo": "Operational",
+      "status_repo": "Unverified",
       "verified_free_llm_com": true,
-      "models_count_repo": 18,
+      "models_count_repo": 16,
       "models_count_free_llm_com": 13,
-      "models_count": 18,
+      "models_count": 16,
       "top_models": [
         "Nemotron 3.5 Lightning",
         "Nemotron 3 Nano Omni Reasoning",
@@ -841,16 +966,16 @@
       "rate_limit": "Concurrency limited dynamically according to platform load",
       "daily_limit": "200 Magicubes per day at login, +50 with a linked Alibaba Cloud account; about 0.5, 1 or 2 per call depending on the model",
       "credits": null,
-      "tagline": "Alibaba ModelScope — Qwen3.5, DeepSeek at 2,000 RPD free.",
+      "tagline": "Alibaba ModelScope (CN .cn / Global .ai) — Qwen3.5, DeepSeek at 2,000 RPD free.",
       "protocols": [
         "OpenAI Chat Completions",
         "OpenAI Responses"
       ],
-      "status_repo": "Operational",
+      "status_repo": "Degraded",
       "verified_free_llm_com": false,
-      "models_count_repo": 33,
+      "models_count_repo": 35,
       "models_count_free_llm_com": 24,
-      "models_count": 33,
+      "models_count": 35,
       "top_models": [
         "Qwen3.8 27B",
         "Nex N2.5 Pro",
@@ -1055,11 +1180,11 @@
       "protocols": [
         "OpenAI Chat Completions"
       ],
-      "status_repo": "Operational",
+      "status_repo": "Degraded",
       "verified_free_llm_com": true,
-      "models_count_repo": 84,
+      "models_count_repo": 39,
       "models_count_free_llm_com": 14,
-      "models_count": 84,
+      "models_count": 39,
       "top_models": [
         "GLM-5.3 Flash",
         "Riva Translate 4B v2",
@@ -1195,11 +1320,11 @@
         "OpenAI Chat Completions",
         "OpenAI Responses"
       ],
-      "status_repo": "Operational",
+      "status_repo": "Degraded",
       "verified_free_llm_com": true,
-      "models_count_repo": 22,
+      "models_count_repo": 25,
       "models_count_free_llm_com": 12,
-      "models_count": 22,
+      "models_count": 25,
       "top_models": [
         "Gemma 4 31B IT",
         "NVIDIA Nemotron 3 Ultra",
@@ -1560,11 +1685,11 @@
       "rate_limit": "Fixed limits on free models, shown in the console after login",
       "daily_limit": "Not published on the public site",
       "credits": "$1",
-      "tagline": "Low-latency China & APAC free LLM API — Qwen, DeepSeek & BGE at up to 1,000 RPM.",
+      "tagline": "SiliconFlow (CN .cn / Global .com) — Qwen, DeepSeek & BGE at up to 1,000 RPM.",
       "protocols": [
         "OpenAI Chat Completions"
       ],
-      "status_repo": "Operational",
+      "status_repo": "Unverified",
       "verified_free_llm_com": true,
       "models_count_repo": 2,
       "models_count_free_llm_com": 9,
@@ -1664,11 +1789,11 @@
       "rate_limit": "~1 request/second (Flash models)",
       "daily_limit": "~1,000 requests/day (Flash tier)",
       "credits": null,
-      "tagline": "Zhipu GLM-4.7-Flash — 200K context, no credit card, 1 concurrent request.",
+      "tagline": "Z AI (Zhipu BigModel) — Free GLM-4.7-Flash (200K) & GLM-4.6V-Flash vision API; GLM-5.3 hosted free on partner clouds.",
       "protocols": [
         "OpenAI Chat Completions"
       ],
-      "status_repo": "Operational",
+      "status_repo": "Degraded",
       "verified_free_llm_com": false,
       "models_count_repo": 4,
       "models_count_free_llm_com": 3,
@@ -1729,7 +1854,7 @@
       "protocols": [
         "OpenAI SDK-compatible (Chat Completions)"
       ],
-      "status_repo": "Operational",
+      "status_repo": "Unverified",
       "verified_free_llm_com": null,
       "models_count_repo": 2,
       "models_count_free_llm_com": null,
@@ -1740,41 +1865,6 @@
       "max_context_label": "131K",
       "base_url": "https://llm.chutes.ai/v1",
       "key_url": "https://chutes.ai/",
-      "page_url": null,
-      "website": null,
-      "openai_compatible": true,
-      "anonymous_key": false,
-      "needs": []
-    },
-    {
-      "slug": "cline",
-      "name": "Cline",
-      "in_repo": true,
-      "in_free_llm_com": false,
-      "type": "API",
-      "category": null,
-      "free_tier": null,
-      "signup_requirement": null,
-      "signup_label": "See provider page",
-      "limits_text": null,
-      "rate_limit": null,
-      "daily_limit": null,
-      "credits": null,
-      "tagline": "Rotating free model promotions for Cline CLI and IDE users.",
-      "protocols": [
-        "Cline has a separate OpenAI-compatible API; the promotional FREE models listed here are CLI/IDE only"
-      ],
-      "status_repo": "Operational",
-      "verified_free_llm_com": null,
-      "models_count_repo": 2,
-      "models_count_free_llm_com": null,
-      "models_count": 2,
-      "top_models": [],
-      "models": [],
-      "max_context_tokens": null,
-      "max_context_label": null,
-      "base_url": null,
-      "key_url": null,
       "page_url": null,
       "website": null,
       "openai_compatible": true,
@@ -1817,41 +1907,6 @@
       "needs": []
     },
     {
-      "slug": "grok-(xai)",
-      "name": "Grok (xAI)",
-      "in_repo": true,
-      "in_free_llm_com": false,
-      "type": "API",
-      "category": null,
-      "free_tier": null,
-      "signup_requirement": null,
-      "signup_label": "See provider page",
-      "limits_text": null,
-      "rate_limit": null,
-      "daily_limit": null,
-      "credits": null,
-      "tagline": "Grok-2 and Grok-2 Mini from xAI — $25/month free credits.",
-      "protocols": [
-        "OpenAI SDK-compatible (Chat Completions)"
-      ],
-      "status_repo": "Operational",
-      "verified_free_llm_com": null,
-      "models_count_repo": 2,
-      "models_count_free_llm_com": null,
-      "models_count": 2,
-      "top_models": [],
-      "models": [],
-      "max_context_tokens": 131072,
-      "max_context_label": "131K",
-      "base_url": "https://api.x.ai/v1",
-      "key_url": "https://console.x.ai/",
-      "page_url": null,
-      "website": null,
-      "openai_compatible": true,
-      "anonymous_key": false,
-      "needs": []
-    },
-    {
       "slug": "llm7-io",
       "name": "LLM7.io",
       "in_repo": true,
@@ -1865,19 +1920,19 @@
       "rate_limit": null,
       "daily_limit": null,
       "credits": null,
-      "tagline": "Free OpenAI-compatible API hosting GPT-OSS, DeepSeek, Codestral & Mistral.",
+      "tagline": "Free OpenAI-compatible API — gpt-oss, Gemma 4 & Mistral Nemo turbo tier (no card).",
       "protocols": [
         "OpenAI Chat Completions"
       ],
-      "status_repo": "Operational",
+      "status_repo": "Degraded",
       "verified_free_llm_com": null,
-      "models_count_repo": 11,
+      "models_count_repo": 3,
       "models_count_free_llm_com": null,
-      "models_count": 11,
+      "models_count": 3,
       "top_models": [],
       "models": [],
-      "max_context_tokens": 1048576,
-      "max_context_label": "1M",
+      "max_context_tokens": 262144,
+      "max_context_label": "262K",
       "base_url": "https://api.llm7.io/v1",
       "key_url": "https://token.llm7.io",
       "page_url": null,
@@ -1904,7 +1959,7 @@
       "protocols": [
         "OpenAI Chat Completions"
       ],
-      "status_repo": "Operational",
+      "status_repo": "Degraded",
       "verified_free_llm_com": null,
       "models_count_repo": 10,
       "models_count_free_llm_com": null,
@@ -1939,7 +1994,7 @@
       "protocols": [
         "Ollama API + OpenAI-compatible wrapper"
       ],
-      "status_repo": "Operational",
+      "status_repo": "Degraded",
       "verified_free_llm_com": null,
       "models_count_repo": 2,
       "models_count_free_llm_com": null,
@@ -1974,7 +2029,7 @@
       "protocols": [
         "OpenAI Chat Completions"
       ],
-      "status_repo": "Operational",
+      "status_repo": "Degraded",
       "verified_free_llm_com": null,
       "models_count_repo": 20,
       "models_count_free_llm_com": null,
@@ -1988,41 +2043,6 @@
       "page_url": null,
       "website": null,
       "openai_compatible": true,
-      "anonymous_key": false,
-      "needs": []
-    },
-    {
-      "slug": "perch-ai",
-      "name": "Perch AI",
-      "in_repo": true,
-      "in_free_llm_com": false,
-      "type": "Chat App",
-      "category": null,
-      "free_tier": null,
-      "signup_requirement": null,
-      "signup_label": "See provider page",
-      "limits_text": null,
-      "rate_limit": null,
-      "daily_limit": null,
-      "credits": null,
-      "tagline": "Free chat workbench with a rotating pool of frontier models — no card, no API.",
-      "protocols": [
-        "No public API — web, desktop and CLI chat workbench only; bring your own API key on any plan."
-      ],
-      "status_repo": "Operational",
-      "verified_free_llm_com": null,
-      "models_count_repo": 3,
-      "models_count_free_llm_com": null,
-      "models_count": 3,
-      "top_models": [],
-      "models": [],
-      "max_context_tokens": null,
-      "max_context_label": null,
-      "base_url": null,
-      "key_url": null,
-      "page_url": null,
-      "website": null,
-      "openai_compatible": false,
       "anonymous_key": false,
       "needs": []
     },
@@ -2292,94 +2312,6 @@
       "key_url": "https://free-llm.com/provider/aihubmix",
       "page_url": "https://free-llm.com/provider/aihubmix",
       "website": "https://aihubmix.com",
-      "openai_compatible": true,
-      "anonymous_key": false,
-      "needs": []
-    },
-    {
-      "slug": "amd-radeon-cloud-china",
-      "name": "AMD Radeon Cloud (Token Factory)",
-      "in_repo": false,
-      "in_free_llm_com": true,
-      "type": "API",
-      "category": "renewable",
-      "free_tier": "truly_free",
-      "signup_requirement": "phone_verification",
-      "signup_label": "Phone verification",
-      "limits_text": "20 RPM per account, 30 RPM per API key, 120 RPM per IP, 8 concurrent requests per key · Daily cap in points (pts), per account; resets 00:00 UTC+8",
-      "rate_limit": "20 RPM per account, 30 RPM per API key, 120 RPM per IP, 8 concurrent requests per key",
-      "daily_limit": "Daily cap in points (pts), per account; resets 00:00 UTC+8",
-      "credits": null,
-      "tagline": null,
-      "protocols": [],
-      "status_repo": null,
-      "verified_free_llm_com": true,
-      "models_count_repo": null,
-      "models_count_free_llm_com": 7,
-      "models_count": 7,
-      "top_models": [
-        "GLM-5.3-Flash",
-        "MiMo-V2.6-Flash",
-        "Qwen3.8-Flash-Next",
-        "DeepSeek-V4.1-Flash"
-      ],
-      "models": [
-        {
-          "id": "GLM-5.3-Flash",
-          "name": "GLM-5.3-Flash",
-          "context": "See provider",
-          "vision": true,
-          "kind": "chat"
-        },
-        {
-          "id": "MiMo-V2.6-Flash",
-          "name": "MiMo-V2.6-Flash",
-          "context": "See provider",
-          "vision": true,
-          "kind": "chat"
-        },
-        {
-          "id": "Qwen3.8-Flash-Next",
-          "name": "Qwen3.8-Flash-Next",
-          "context": "See provider",
-          "vision": false,
-          "kind": "chat"
-        },
-        {
-          "id": "DeepSeek-V4.1-Flash",
-          "name": "DeepSeek-V4.1-Flash",
-          "context": "See provider",
-          "vision": true,
-          "kind": "chat"
-        },
-        {
-          "id": "MiniCPM-V-4.7-35B-A3B",
-          "name": "MiniCPM-V-4.7-35B-A3B",
-          "context": "See provider",
-          "vision": true,
-          "kind": "chat"
-        },
-        {
-          "id": "Gemma-4-31B-IT",
-          "name": "Gemma-4-31B-IT",
-          "context": "See provider",
-          "vision": true,
-          "kind": "chat"
-        },
-        {
-          "id": "Qwen3.8-27B",
-          "name": "Qwen3.8-27B",
-          "context": "See provider",
-          "vision": true,
-          "kind": "chat"
-        }
-      ],
-      "max_context_tokens": null,
-      "max_context_label": null,
-      "base_url": "https://developer.amd.com.cn/radeon/api/v1",
-      "key_url": "https://free-llm.com/provider/amd-radeon-cloud-china",
-      "page_url": "https://free-llm.com/provider/amd-radeon-cloud-china",
-      "website": "https://developer.amd.com.cn/radeon/tokenfactory",
       "openai_compatible": true,
       "anonymous_key": false,
       "needs": []
@@ -8265,5 +8197,2783 @@
       "anonymous_key": false,
       "needs": []
     }
-  ]
+  ],
+  "status_history": {
+    "agnes-ai": [
+      {
+        "date": "2026-11-28",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-29",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-30",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-01",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-03",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-04",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-05",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-06",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-07",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-08",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-09",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-10",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-11",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-12",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-13",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-14",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-15",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-16",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-17",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-18",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-19",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-20",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-21",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-22",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-23",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-24",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-25",
+        "status": "Degraded"
+      },
+      {
+        "date": "2026-12-26",
+        "status": "Degraded"
+      },
+      {
+        "date": "2026-12-27",
+        "status": "Degraded"
+      },
+      {
+        "date": "2026-12-28",
+        "status": "Degraded"
+      }
+    ],
+    "aion-labs": [
+      {
+        "date": "2026-11-28",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-29",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-30",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-01",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-03",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-04",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-05",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-06",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-07",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-08",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-09",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-10",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-11",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-12",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-13",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-14",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-15",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-16",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-17",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-18",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-19",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-20",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-21",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-22",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-23",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-24",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-25",
+        "status": "Unverified"
+      },
+      {
+        "date": "2026-12-26",
+        "status": "Unverified"
+      },
+      {
+        "date": "2026-12-27",
+        "status": "Unverified"
+      },
+      {
+        "date": "2026-12-28",
+        "status": "Unverified"
+      }
+    ],
+    "amd-radeon-cloud-china": [
+      {
+        "date": "2026-12-25",
+        "status": "Unverified"
+      },
+      {
+        "date": "2026-12-26",
+        "status": "Unverified"
+      },
+      {
+        "date": "2026-12-27",
+        "status": "Unverified"
+      },
+      {
+        "date": "2026-12-28",
+        "status": "Unverified"
+      }
+    ],
+    "chutes-ai": [
+      {
+        "date": "2026-11-28",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-29",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-30",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-01",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-03",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-04",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-05",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-06",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-07",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-08",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-09",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-10",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-11",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-12",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-13",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-14",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-15",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-16",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-17",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-18",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-19",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-20",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-21",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-22",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-23",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-24",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-25",
+        "status": "Unverified"
+      },
+      {
+        "date": "2026-12-26",
+        "status": "Unverified"
+      },
+      {
+        "date": "2026-12-27",
+        "status": "Unverified"
+      },
+      {
+        "date": "2026-12-28",
+        "status": "Unverified"
+      }
+    ],
+    "cline": [
+      {
+        "date": "2026-11-28",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-29",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-30",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-01",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-03",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-04",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-05",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-06",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-07",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-08",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-09",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-10",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-11",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-12",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-13",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-14",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-15",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-16",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-17",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-18",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-19",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-20",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-21",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-22",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-23",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-24",
+        "status": "Operational"
+      }
+    ],
+    "cloudflare-workers-ai": [
+      {
+        "date": "2026-11-28",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-29",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-30",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-01",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-03",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-04",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-05",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-06",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-07",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-08",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-09",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-10",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-11",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-12",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-13",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-14",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-15",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-16",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-17",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-18",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-19",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-20",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-21",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-22",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-23",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-24",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-25",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-26",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-27",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-28",
+        "status": "Operational"
+      }
+    ],
+    "cohere": [
+      {
+        "date": "2026-11-28",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-29",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-30",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-01",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-03",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-04",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-05",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-06",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-07",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-08",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-09",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-10",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-11",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-12",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-13",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-14",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-15",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-16",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-17",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-18",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-19",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-20",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-21",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-22",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-23",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-24",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-25",
+        "status": "Unverified"
+      },
+      {
+        "date": "2026-12-26",
+        "status": "Unverified"
+      },
+      {
+        "date": "2026-12-27",
+        "status": "Unverified"
+      },
+      {
+        "date": "2026-12-28",
+        "status": "Unverified"
+      }
+    ],
+    "glhf-chat": [
+      {
+        "date": "2026-11-28",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-29",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-30",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-01",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-03",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-04",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-05",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-06",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-07",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-08",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-09",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-10",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-11",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-12",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-13",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-14",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-15",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-16",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-17",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-18",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-19",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-20",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-21",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-22",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-23",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-24",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-25",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-26",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-27",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-28",
+        "status": "Operational"
+      }
+    ],
+    "gonka-broker": [
+      {
+        "date": "2026-11-28",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-29",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-30",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-01",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-03",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-04",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-05",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-06",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-07",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-08",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-09",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-10",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-11",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-12",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-13",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-14",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-15",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-16",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-17",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-18",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-19",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-20",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-21",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-22",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-23",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-24",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-25",
+        "status": "Unverified"
+      },
+      {
+        "date": "2026-12-26",
+        "status": "Unverified"
+      },
+      {
+        "date": "2026-12-27",
+        "status": "Unverified"
+      },
+      {
+        "date": "2026-12-28",
+        "status": "Unverified"
+      }
+    ],
+    "google-ai-studio": [
+      {
+        "date": "2026-11-28",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-29",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-30",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-01",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-03",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-04",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-05",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-06",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-07",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-08",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-09",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-10",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-11",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-12",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-13",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-14",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-15",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-16",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-17",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-18",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-19",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-20",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-21",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-22",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-23",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-24",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-25",
+        "status": "Degraded"
+      },
+      {
+        "date": "2026-12-26",
+        "status": "Degraded"
+      },
+      {
+        "date": "2026-12-27",
+        "status": "Degraded"
+      },
+      {
+        "date": "2026-12-28",
+        "status": "Degraded"
+      }
+    ],
+    "grok-(xai)": [
+      {
+        "date": "2026-11-28",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-29",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-30",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-01",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-03",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-04",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-05",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-06",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-07",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-08",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-09",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-10",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-11",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-12",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-13",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-14",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-15",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-16",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-17",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-18",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-19",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-20",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-21",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-22",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-23",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-24",
+        "status": "Operational"
+      }
+    ],
+    "groq-cloud": [
+      {
+        "date": "2026-11-28",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-29",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-30",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-01",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-03",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-04",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-05",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-06",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-07",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-08",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-09",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-10",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-11",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-12",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-13",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-14",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-15",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-16",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-17",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-18",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-19",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-20",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-21",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-22",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-23",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-24",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-25",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-26",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-27",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-28",
+        "status": "Operational"
+      }
+    ],
+    "kilo-gateway": [
+      {
+        "date": "2026-11-28",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-29",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-30",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-01",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-03",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-04",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-05",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-06",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-07",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-08",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-09",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-10",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-11",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-12",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-13",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-14",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-15",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-16",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-17",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-18",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-19",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-20",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-21",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-22",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-23",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-24",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-25",
+        "status": "Unverified"
+      },
+      {
+        "date": "2026-12-26",
+        "status": "Unverified"
+      },
+      {
+        "date": "2026-12-27",
+        "status": "Unverified"
+      },
+      {
+        "date": "2026-12-28",
+        "status": "Unverified"
+      }
+    ],
+    "llm7-io": [
+      {
+        "date": "2026-11-28",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-29",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-30",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-01",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-03",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-04",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-05",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-06",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-07",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-08",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-09",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-10",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-11",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-12",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-13",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-14",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-15",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-16",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-17",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-18",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-19",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-20",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-21",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-22",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-23",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-24",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-25",
+        "status": "Degraded"
+      },
+      {
+        "date": "2026-12-26",
+        "status": "Degraded"
+      },
+      {
+        "date": "2026-12-27",
+        "status": "Degraded"
+      },
+      {
+        "date": "2026-12-28",
+        "status": "Degraded"
+      }
+    ],
+    "mistral-ai": [
+      {
+        "date": "2026-11-28",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-29",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-30",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-01",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-03",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-04",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-05",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-06",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-07",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-08",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-09",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-10",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-11",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-12",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-13",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-14",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-15",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-16",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-17",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-18",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-19",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-20",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-21",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-22",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-23",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-24",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-25",
+        "status": "Degraded"
+      },
+      {
+        "date": "2026-12-26",
+        "status": "Degraded"
+      },
+      {
+        "date": "2026-12-27",
+        "status": "Degraded"
+      },
+      {
+        "date": "2026-12-28",
+        "status": "Degraded"
+      }
+    ],
+    "modelscope": [
+      {
+        "date": "2026-11-28",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-29",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-30",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-01",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-03",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-04",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-05",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-06",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-07",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-08",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-09",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-10",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-11",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-12",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-13",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-14",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-15",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-16",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-17",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-18",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-19",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-20",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-21",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-22",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-23",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-24",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-25",
+        "status": "Degraded"
+      },
+      {
+        "date": "2026-12-26",
+        "status": "Degraded"
+      },
+      {
+        "date": "2026-12-27",
+        "status": "Degraded"
+      },
+      {
+        "date": "2026-12-28",
+        "status": "Degraded"
+      }
+    ],
+    "nvidia-nim": [
+      {
+        "date": "2026-11-28",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-29",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-30",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-01",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-03",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-04",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-05",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-06",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-07",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-08",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-09",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-10",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-11",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-12",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-13",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-14",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-15",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-16",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-17",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-18",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-19",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-20",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-21",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-22",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-23",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-24",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-25",
+        "status": "Degraded"
+      },
+      {
+        "date": "2026-12-26",
+        "status": "Degraded"
+      },
+      {
+        "date": "2026-12-27",
+        "status": "Degraded"
+      },
+      {
+        "date": "2026-12-28",
+        "status": "Degraded"
+      }
+    ],
+    "ollama-cloud": [
+      {
+        "date": "2026-11-28",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-29",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-30",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-01",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-03",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-04",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-05",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-06",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-07",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-08",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-09",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-10",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-11",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-12",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-13",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-14",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-15",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-16",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-17",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-18",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-19",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-20",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-21",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-22",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-23",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-24",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-25",
+        "status": "Degraded"
+      },
+      {
+        "date": "2026-12-26",
+        "status": "Degraded"
+      },
+      {
+        "date": "2026-12-27",
+        "status": "Degraded"
+      },
+      {
+        "date": "2026-12-28",
+        "status": "Degraded"
+      }
+    ],
+    "opencode": [
+      {
+        "date": "2026-11-28",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-29",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-30",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-01",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-03",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-04",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-05",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-06",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-07",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-08",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-09",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-10",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-11",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-12",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-13",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-14",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-15",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-16",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-17",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-18",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-19",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-20",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-21",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-22",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-23",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-24",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-25",
+        "status": "Degraded"
+      },
+      {
+        "date": "2026-12-26",
+        "status": "Degraded"
+      },
+      {
+        "date": "2026-12-27",
+        "status": "Degraded"
+      },
+      {
+        "date": "2026-12-28",
+        "status": "Degraded"
+      }
+    ],
+    "openrouter": [
+      {
+        "date": "2026-11-28",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-29",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-30",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-01",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-03",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-04",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-05",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-06",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-07",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-08",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-09",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-10",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-11",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-12",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-13",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-14",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-15",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-16",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-17",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-18",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-19",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-20",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-21",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-22",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-23",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-24",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-25",
+        "status": "Degraded"
+      },
+      {
+        "date": "2026-12-26",
+        "status": "Degraded"
+      },
+      {
+        "date": "2026-12-27",
+        "status": "Degraded"
+      },
+      {
+        "date": "2026-12-28",
+        "status": "Degraded"
+      }
+    ],
+    "ovh-ai": [
+      {
+        "date": "2026-11-28",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-29",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-30",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-01",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-03",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-04",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-05",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-06",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-07",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-08",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-09",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-10",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-11",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-12",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-13",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-14",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-15",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-16",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-17",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-18",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-19",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-20",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-21",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-22",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-23",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-24",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-25",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-26",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-27",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-28",
+        "status": "Operational"
+      }
+    ],
+    "perch-ai": [
+      {
+        "date": "2026-11-28",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-29",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-30",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-01",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-03",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-04",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-05",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-06",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-07",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-08",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-09",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-10",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-11",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-12",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-13",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-14",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-15",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-16",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-17",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-18",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-19",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-20",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-21",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-22",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-23",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-24",
+        "status": "Operational"
+      }
+    ],
+    "siliconflow": [
+      {
+        "date": "2026-11-28",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-29",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-30",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-01",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-03",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-04",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-05",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-06",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-07",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-08",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-09",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-10",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-11",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-12",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-13",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-14",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-15",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-16",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-17",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-18",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-19",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-20",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-21",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-22",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-23",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-24",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-25",
+        "status": "Unverified"
+      },
+      {
+        "date": "2026-12-26",
+        "status": "Unverified"
+      },
+      {
+        "date": "2026-12-27",
+        "status": "Unverified"
+      },
+      {
+        "date": "2026-12-28",
+        "status": "Unverified"
+      }
+    ],
+    "z-ai": [
+      {
+        "date": "2026-11-28",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-29",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-11-30",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-01",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-03",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-04",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-05",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-06",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-07",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-08",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-09",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-10",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-11",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-12",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-13",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-14",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-15",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-16",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-17",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-18",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-19",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-20",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-21",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-22",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-23",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-24",
+        "status": "Operational"
+      },
+      {
+        "date": "2026-12-25",
+        "status": "Degraded"
+      },
+      {
+        "date": "2026-12-26",
+        "status": "Degraded"
+      },
+      {
+        "date": "2026-12-27",
+        "status": "Degraded"
+      },
+      {
+        "date": "2026-12-28",
+        "status": "Degraded"
+      }
+    ]
+  }
 }

@@ -45,6 +45,14 @@ branch, resets `main` to `upstream/main` and force-pushes with
 stays a pure upstream mirror** (no direct bot/hand commits on fork `main`),
 which is what the folder rule below guarantees.
 
+> **Update 2026-12-29 (PR #3):** PR #1's branch had already merged
+> `upstream/main` (`14533d1`) with `--allow-unrelated-histories`. Merging that
+> branch (`1286b9a`) gave `main` shared ancestry with upstream — **Sync fork
+> works again with no force-reset**. The resync script/workflow below are kept
+> as a safety net. PR #1's vendored `fork-work/free-llm-com/` (apps, skill,
+> catalog) came with that merge; its alternate website and snapshot folder
+> were dropped as superseded by PR #2's (see merge commit message).
+
 > Alternative: delete the fork and re-fork from upstream, then copy this
 > `fork-work/` folder in. The reset above is simpler and keeps the fork URL.
 
@@ -120,6 +128,7 @@ updates. Run `scripts/check-sync-blockers.sh` before committing to catch this.
 | `scripts/resync-fork-from-upstream.sh` | Fork-original | One-shot fix for the unrelated-history sync block (dry-run by default) |
 | `scripts/run-resync-Windows.bat`, `scripts/run-resync-macOS.command` | Fork-original | Double-click launchers for the resync script (local clone + Git required; see §1B) |
 | `scripts/refresh-source-snapshots.sh` | Fork-original | Re-downloads both source snapshots + changelog, then rebuilds the dataset (one command) |
+| `scripts/record-status-snapshot.sh` | Fork-original | Copies current root `status.json` into `status-history/<date>.json` after each sync |
 | `../.github/workflows/resync-fork.yml` (repo root) | Fork-original | Click-to-run Actions resync (§1A) with optional built-in data rebuild — lives at root because GitHub only discovers workflows there; never touched by the bot |
 | `../.github/workflows/rebuild-unified-data.yml` (repo root) | Fork-original | Standalone click-to-run builder: regenerates the website dataset from the synced root `status.json` and commits it to `main` |
 | `../.github/workflows/deploy-website.yml` (repo root) | Fork-original | Publishes `website/` to GitHub Pages on merge/push to `main` (one-time Settings → Pages step, §1A) |
@@ -128,12 +137,14 @@ updates. Run `scripts/check-sync-blockers.sh` before committing to catch this.
 | `research/free-llm-vs-freellm.md` | Fork-authored research | Is free-llm.com the same site as freellm.net? GitHub sources, overlap verdict |
 | `research/free-llm-com-offerings-and-additions.md` | Fork-authored research | Crawl inventory of free-llm.com + prioritized backlog of what can be added to this repo |
 | `research/integrations-index.md` | Fork-authored index | Links free-llm.com’s 21 integration guides + this repo’s 3 tool guides |
-| `research/code-examples-index.md` | Fork-authored index (generated list) | Links 131 per-provider example folders in nejib1/Free-LLM (linked, not vendored) |
+| `research/code-examples-index.md` | Fork-authored index (generated list) | 131 per-provider example folders vendored at `fork-work/free-llm-com/code-examples/` + upstream links |
 | `research/upstream-pr-draft.md` | Fork-authored draft | Ready-to-paste PR text for upstream (root READMEs can only change via upstream) |
 | `research/provider-overlap.md` | **Generated** by `build-unified-data.py` | Matched / repo-only / free-llm.com-only provider tables — do not hand-edit |
 | `research/_sources/free-llm-com-providers.json` | **External snapshot** — `nejib1/Free-LLM` `data/providers.json` (MIT) | free-llm.com catalog: 101 providers / 578 models |
 | `research/_sources/freellm-net-status-upstream.json` | **External snapshot** — upstream `status.json` (MIT) | Upstream's Dec 28 snapshot, kept for comparison with this fork's Dec 13 root copy |
 | `research/_sources/free-tier-changelog.md` | **External snapshot** — `nejib1/Free-LLM` `FREE-TIER-CHANGELOG.md` (MIT) | free-llm.com’s dated free→paid change log (reference for what changed & when) |
+| `status-history/` | **Generated seed + snapshots** (upstream bot output, MIT) | 30 daily `status.json` snapshots (2026-11-28→12-28) extracted from upstream git history; builder turns them into per-provider sparklines |
+| `free-llm-com/` | **Vendored** — `nejib1/Free-LLM` @ `8491f5c` (MIT, see its `PROVENANCE.md`) | 10 starter apps (runnable code), Agent Skill, catalog JSON, changelog, 131 `code-examples/` folders — incorporated from PR #1 + PR #3 |
 | `research/_sources/README.md` | Fork-original | Provenance + refresh commands for the snapshots above |
 
 Preview the website (any static server works, e.g.):

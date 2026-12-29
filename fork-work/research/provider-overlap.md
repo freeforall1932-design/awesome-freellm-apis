@@ -4,10 +4,10 @@
 > repo-root `status.json` (freellm.net sync) and the free-llm.com catalog
 > snapshot in `research/_sources/`. Re-run the script to refresh; do not hand-edit.
 
-- **Unified providers:** 110
-- **In both directories:** 14
-- **Only in this repo (freellm.net sync):** 9
-- **Only on free-llm.com:** 87
+- **Unified providers:** 107
+- **In both directories:** 15
+- **Only in this repo (freellm.net sync):** 6
+- **Only on free-llm.com:** 86
 
 ## In both (matched, incl. slug aliases)
 
@@ -15,15 +15,16 @@
 | :--- | :--- | ---: | ---: |
 | Agnes AI | Agnes AI | 6 | 4 |
 | Aion Labs | Aion Labs | 4 | 3 |
-| Cloudflare Workers AI | Cloudflare Workers AI | 24 | 17 |
+| AMD Radeon Cloud (`amd` → `amd-radeon-cloud-china`) | AMD Radeon Cloud (Token Factory) | 15 | 7 |
+| Cloudflare Workers AI | Cloudflare Workers AI | 25 | 17 |
 | Cohere | Cohere | 10 | 11 |
 | Gonka Broker | Gonka Broker | 4 | 3 |
-| Google Gemini (`google-gemini` → `google-ai-studio`) | Google AI Studio | 14 | 9 |
+| Google Gemini (`google-gemini` → `google-ai-studio`) | Google AI Studio | 15 | 9 |
 | Groq (`groq` → `groq-cloud`) | Groq | 9 | 6 |
-| Kilo Code (`kilo-code` → `kilo-gateway`) | Kilo AI Gateway | 18 | 13 |
-| ModelScope | ModelScope | 33 | 24 |
-| NVIDIA NIM | NVIDIA NIM | 84 | 14 |
-| OpenRouter | OpenRouter | 22 | 12 |
+| Kilo Code (`kilo-code` → `kilo-gateway`) | Kilo AI Gateway | 16 | 13 |
+| ModelScope | ModelScope | 35 | 24 |
+| NVIDIA NIM | NVIDIA NIM | 39 | 14 |
+| OpenRouter | OpenRouter | 25 | 12 |
 | OVHcloud AI Endpoints (`ovhcloud-ai-endpoints` → `ovh-ai`) | OVH AI Endpoints | 8 | 29 |
 | SiliconFlow | SiliconFlow | 2 | 9 |
 | Z AI (Zhipu AI) (`z-ai-zhipu-ai` → `z-ai`) | Z.AI (GLM) | 4 | 3 |
@@ -33,14 +34,11 @@
 These providers are tracked by freellm.net/the sync bot but have no entry on free-llm.com:
 
 - **Chutes.ai** (`chutes-ai`, 2 models) — Community-powered AI — DeepSeek-R1 and Llama 3.1 70B, no card.
-- **Cline** (`cline`, 2 models) — Rotating free model promotions for Cline CLI and IDE users.
 - **Glhf.chat** (`glhf-chat`, 2 models) — Unlimited free inference — Llama 3.1 70B and Mixtral 8x7B.
-- **Grok (xAI)** (`grok-(xai)`, 2 models) — Grok-2 and Grok-2 Mini from xAI — $25/month free credits.
-- **LLM7.io** (`llm7-io`, 11 models) — Free OpenAI-compatible API hosting GPT-OSS, DeepSeek, Codestral & Mistral.
+- **LLM7.io** (`llm7-io`, 3 models) — Free OpenAI-compatible API — gpt-oss, Gemma 4 & Mistral Nemo turbo tier (no card).
 - **Mistral AI** (`mistral-ai`, 10 models) — Monthly API credits — $10 observed on a Free account; metered pricing applies.
 - **Ollama Cloud** (`ollama-cloud`, 2 models) — Ollama Cloud — run Llama, Qwen, Gemma via Ollama API in the cloud.
 - **OpenCode Zen** (`opencode`, 20 models) — OpenCode Zen provides no-card API access to coding and reasoning models for terminal-first AI workflows.
-- **Perch AI** (`perch-ai`, 3 models) — Free chat workbench with a rotating pool of frontier models — no card, no API.
 
 ## Only on free-llm.com — candidates to add to this repo
 
@@ -54,7 +52,6 @@ because the daily sync regenerates the root READMEs/STATUS (see `../README.md`).
 | [AetherComputee](https://free-llm.com/provider/aethercomputee) | API | Free account | 5 |
 | [AI Horde (OpenAI-compatible front)](https://free-llm.com/provider/ai-horde) | API | No card | 3 |
 | [AIHubMix (free models)](https://free-llm.com/provider/aihubmix) | Proxy | Free account | 14 |
-| [AMD Radeon Cloud (Token Factory)](https://free-llm.com/provider/amd-radeon-cloud-china) | API | Phone verification | 7 |
 | [AMD Token Lab](https://free-llm.com/provider/amd-token-lab) | Trial Credits | Free account | 10 |
 | [Ant Digital DTMaaS](https://free-llm.com/provider/ant-digital-dtmaas) | Trial Credits | Phone verification | 2 |
 | [Architect Inference](https://free-llm.com/provider/architect-inference) | Trial Credits | Free account | 5 |

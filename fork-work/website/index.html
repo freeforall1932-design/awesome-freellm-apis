@@ -87,6 +87,13 @@
     <noscript><p class="empty">This directory needs JavaScript (data.js). The raw dataset is at <a href="./data/providers.json">data/providers.json</a>.</p></noscript>
   </section>
 
+  <!-- ================= COMPARE ================= -->
+  <section id="compare" hidden>
+    <h2>Compare providers</h2>
+    <p class="section-lead">Pinned from the directory below (＋ Compare on any card, up to 3). Remove a provider with its ×, or Clear all in the tray.</p>
+    <div class="table-wrap" id="compare-wrap"></div>
+  </section>
+
   <!-- ================= TWO SOURCES ================= -->
   <section id="sources">
     <h2>Two directories, one mission — but not the same website</h2>
@@ -126,8 +133,8 @@
       <article class="feature"><h3>Local / self-hosted category</h3><p>9 free local runners — Ollama, LM Studio, Jan.ai, llama.cpp, GPT4All, KoboldCpp, Llamafile, Text Generation WebUI, BentoML.</p><span class="pill ok">Here</span></article>
       <article class="feature"><h3>Renewing vs trial-credit split</h3><p>Every provider is classed <em>permanent / renewable / trial_credit</em> so you know what lasts. Trial-only entries are badged on the cards.</p><span class="pill ok">Here</span></article>
       <article class="feature"><h3>Model-level data</h3><p>Context size, vision and kind (chat / audio / embeddings) per model, plus top-model picks per provider.</p><span class="pill ok">Here</span></article>
-      <article class="feature"><h3>Compare tool</h3><p><a href="https://free-llm.com/compare" target="_blank" rel="noopener">free-llm.com/compare</a> — side-by-side provider comparison.</p><span class="pill mid">Filters here ≈ basic compare</span></article>
-      <article class="feature"><h3>30-day status history</h3><p><a href="https://free-llm.com/status" target="_blank" rel="noopener">/status</a> keeps uptime history and answer times; this repo only snapshots one day in STATUS.md.</p><span class="pill todo">Proposed</span></article>
+      <article class="feature"><h3>Compare tool</h3><p>Pin up to 3 providers with <strong>＋ Compare</strong> and view limits, models, context, signup and status side by side (also <a href="https://free-llm.com/compare" target="_blank" rel="noopener">free-llm.com/compare</a>).</p><span class="pill ok">Here</span></article>
+      <article class="feature"><h3>30-day status history</h3><p>Daily <code>status.json</code> snapshots seeded from upstream git history (30 days: Nov 28–Dec 28, 2026) — see the sparkline + operational count on repo-tracked cards; it grows with every sync (<code>scripts/record-status-snapshot.sh</code>).</p><span class="pill mid">Accumulating</span></article>
       <article class="feature"><h3>Free-tier changelog + RSS</h3><p><code>FREE-TIER-CHANGELOG.md</code> tracks free→paid changes (e.g. GitHub Models retiring, Cerebras ending its no-card tier).</p><span class="pill todo">Proposed</span></article>
       <article class="feature"><h3>Guides library</h3><p><a href="https://free-llm.com/guides/best-free-llm-apis-2026" target="_blank" rel="noopener">Guides</a> on rate limits, fallback systems, coding models, vision &amp; embeddings APIs.</p><span class="pill link">Link out</span></article>
       <article class="feature"><h3>21 integration guides</h3><p>Claude Code, Codex, Cursor, OpenCode, Aider, Continue, Zed, JetBrains, Open WebUI, MCP and more at <a href="https://free-llm.com/integrations" target="_blank" rel="noopener">/integrations</a>.</p><span class="pill link">Link out</span></article>
@@ -161,9 +168,10 @@
         2026-12-13 snapshot while upstream moved on.
       </p>
       <p>
-        <strong>Fix (prepared in this repo):</strong> every commit on fork <code>main</code> is bot/upstream content
-        (273 bot + 1 upstream-maintainer commits, zero fork-owner commits), so resetting fork <code>main</code> to
-        <code>upstream/main</code> loses nothing. Three ways to run it — pick one: <strong>(A) fully click-driven:</strong>
+        <strong>Fix (applied 2026-12-29, PR #3):</strong> PR #1's branch had already merged
+        <code>upstream/main</code> (<code>14533d1</code>) with <code>--allow-unrelated-histories</code>; merging that branch
+        into this repo's line gave <code>main</code> shared ancestry with upstream — <strong>Sync fork works again</strong>,
+        no force-reset needed. The prepared reset remains below as an alternative safety net: <strong>(A) fully click-driven:</strong>
         after this PR merges, Repo → <em>Actions</em> tab → “Resync fork from upstream” → <em>Run workflow</em>
         (mode <code>dry_run</code> first, then <code>apply</code> + type <code>RESET_MAIN_TO_UPSTREAM</code>, with the <code>rebuild</code> option on so this catalogue is regenerated from upstream's new data in the same run —
         afterwards the standalone <em>“Rebuild unified website data”</em> Actions button refreshes it after any sync);
@@ -192,6 +200,12 @@
     <p class="fine">Free tiers change limits and retire models constantly — always confirm at the provider before building on a quota. “Trial credits” providers eventually ask for a card; “renewing” ones reset daily/monthly.</p>
   </div>
 </footer>
+
+<div id="compare-tray" hidden>
+  <span id="tray-label"></span>
+  <button class="btn primary" id="tray-view" type="button">View comparison ↓</button>
+  <button class="btn" id="tray-clear" type="button">Clear</button>
+</div>
 
 <script src="./data.js"></script>
 <script src="./app.js"></script>
