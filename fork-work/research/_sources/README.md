@@ -8,8 +8,13 @@ the original projects. Both sources are MIT-licensed.
 | :--- | :--- | :--- | :--- |
 | `free-llm-com-providers.json` | [github.com/nejib1/Free-LLM](https://github.com/nejib1/Free-LLM) → `data/providers.json` (catalog behind [free-llm.com](https://free-llm.com)) | 2026-12-29 | 101 providers, 578 models; file meta: generated 2026-12-29T03:50+01:00, updated 2026-12-28. MIT (`"license": "MIT"` in file). |
 | `freellm-net-status-upstream.json` | [github.com/open-free-llm-api/awesome-freellm-apis](https://github.com/open-free-llm-api/awesome-freellm-apis) → root `status.json` | 2026-12-29 | Upstream's Dec 28 snapshot: 21 providers / 256 models (4 operational, 10 degraded, 7 unverified). Kept for comparison — the builder uses this fork's root `status.json` (Dec 13) as Source A; swap this file in after resyncing `main`. |
+| `free-tier-changelog.md` | [github.com/nejib1/Free-LLM](https://github.com/nejib1/Free-LLM) → `FREE-TIER-CHANGELOG.md` | 2026-12-29 | free-llm.com's dated log of free-tier changes (limits cut, tiers ending). Reference snapshot; not consumed by the builder. |
 
 ## Refreshing
+
+One-liner (fetches all three snapshots, then rebuilds): `bash fork-work/scripts/refresh-source-snapshots.sh`
+
+Manual equivalent:
 
 ```bash
 # free-llm.com catalog (nejib1/Free-LLM, main branch)

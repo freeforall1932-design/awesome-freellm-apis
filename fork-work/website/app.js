@@ -42,6 +42,14 @@
     return '<span class="badge ' + cls + '">' + esc(label) + "</span>";
   }
 
+  function statusBadge(p) {
+    if (!p.status_repo) return "";
+    var cls = p.status_repo === "Operational" ? "b-signup-ok"
+      : p.status_repo === "Degraded" ? "b-signup-mid"
+      : p.status_repo === "Offline" ? "b-signup-hard" : "b-type";
+    return '<span class="badge ' + cls + '">● ' + esc(p.status_repo) + "</span>";
+  }
+
   /* ---- card ---- */
   function card(p) {
     var titleLink = p.page_url || p.website || p.key_url;
@@ -49,7 +57,7 @@
     h += "<h3>" + (titleLink ? '<a href="' + esc(titleLink) + '" target="_blank" rel="noopener">' + esc(p.name) + " ↗</a>" : esc(p.name)) + "</h3></div>";
     h += '<div class="badges">' + sourceBadge(p);
     if (p.type) h += '<span class="badge b-type">' + esc(p.type) + "</span>";
-    h += signupBadge(p);
+    h += signupBadge(p) + statusBadge(p);
     if (p.free_tier === "trial_credits") h += '<span class="badge b-trial">Trial credits only</span>';
     if (p.openai_compatible) h += '<span class="badge b-type">OpenAI-compatible</span>';
     if (p.anonymous_key) h += '<span class="badge b-signup-ok">Works without an account</span>';
@@ -96,7 +104,7 @@
     else if (state.signup !== "all" && p.signup_requirement !== state.signup) return false;
     if (state.openaiOnly && !p.openai_compatible) return false;
     if (state.q) {
-      var hay = (p.name + " " + (p.top_models || []).join(" ") + " " + (p.tagline || "") + " " + (p.limits_text || "") + " " + (p.type || "")).toLowerCase();
+      var hay = (p.name + " " + ((p.top_models || []).join(" ") + " " + (p.models || []).map(function (m) { return (m.name || "") + " " + (m.id || "") + " " + (m.kind || ""); }).join(" ")) + " " + (p.tagline || "") + " " + (p.limits_text || "") + " " + (p.type || "")).toLowerCase();
       if (hay.indexOf(state.q.toLowerCase()) === -1) return false;
     }
     return true;

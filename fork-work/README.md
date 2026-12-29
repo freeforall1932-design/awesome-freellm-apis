@@ -74,6 +74,12 @@ in `fork-work/`) give you **Run workflow** buttons:
    `website/data/providers.json` and `research/provider-overlap.md` to
    `main` (or reports “no changes”).
 
+   **Publish this website (one-time, ~30 s):** after merging, repo → **Settings →
+   Pages → Source: “GitHub Actions”**, then **Actions → “Deploy unified website” →
+   Run workflow**. Live URL:
+   `https://freeforall1932-design.github.io/awesome-freellm-apis/` (it also
+   auto-deploys on later pushes to `main` that touch `fork-work/website/`).
+
 **B. Double-click launchers in `scripts/`** (needs a local **clone** with Git
 installed — a downloaded ZIP has no `.git` and cannot push):
 `run-resync-Windows.bat` (double-click) · `run-resync-macOS.command`
@@ -100,7 +106,7 @@ updates. Run `scripts/check-sync-blockers.sh` before committing to catch this.
 | `assets/provider-logos-marquee.svg` | Upstream bot | Logo marquee used in READMEs |
 | `code-examples/claude-code.md`, `codex.md`, `cursor.md` | Upstream | Tool setup guides |
 | `CONTRIBUTING.md`, `LICENSE`, `.github/FUNDING.yml`, `.github/ISSUE_TEMPLATE/*`, `.github/PULL_REQUEST_TEMPLATE.md` | Upstream repo | Community files (the bot pushes from outside GitHub Actions — upstream has no workflows) |
-| `.github/workflows/resync-fork.yml`, `.github/workflows/rebuild-unified-data.yml` | **Fork exception** (only root additions) | Click-to-run resync (§1A) + click-to-run catalogue rebuild (builder only, no reset). GitHub only discovers workflows at this exact path on `main`, and the bot's file list never includes `.github/workflows/`, so they cannot block a sync; the resync workflow restores them after a reset. |
+| `.github/workflows/resync-fork.yml`, `.github/workflows/rebuild-unified-data.yml`, `.github/workflows/deploy-website.yml` | **Fork exception** (only root additions) | Click-to-run resync (§1A) + click-to-run catalogue rebuild (builder only, no reset). GitHub only discovers workflows at this exact path on `main`, and the bot's file list never includes `.github/workflows/`, so they cannot block a sync; the resync workflow restores them after a reset. |
 
 ---
 
@@ -112,13 +118,22 @@ updates. Run `scripts/check-sync-blockers.sh` before committing to catch this.
 | `scripts/build-unified-data.py` | Fork-original | Merges repo-root `status.json` (freellm.net sync) with the free-llm.com catalog snapshot → unified dataset + overlap report |
 | `scripts/check-sync-blockers.sh` | Fork-original | Fails if any bot-owned root file was edited; run before committing |
 | `scripts/resync-fork-from-upstream.sh` | Fork-original | One-shot fix for the unrelated-history sync block (dry-run by default) |
+| `scripts/run-resync-Windows.bat`, `scripts/run-resync-macOS.command` | Fork-original | Double-click launchers for the resync script (local clone + Git required; see §1B) |
+| `scripts/refresh-source-snapshots.sh` | Fork-original | Re-downloads both source snapshots + changelog, then rebuilds the dataset (one command) |
+| `../.github/workflows/resync-fork.yml` (repo root) | Fork-original | Click-to-run Actions resync (§1A) with optional built-in data rebuild — lives at root because GitHub only discovers workflows there; never touched by the bot |
+| `../.github/workflows/rebuild-unified-data.yml` (repo root) | Fork-original | Standalone click-to-run builder: regenerates the website dataset from the synced root `status.json` and commits it to `main` |
+| `../.github/workflows/deploy-website.yml` (repo root) | Fork-original | Publishes `website/` to GitHub Pages on merge/push to `main` (one-time Settings → Pages step, §1A) |
 | `website/index.html`, `style.css`, `app.js` | Fork-original | Unified presentable website (both directories, filters, comparison, sync-fix note) |
 | `website/data.js`, `website/data/providers.json` | **Generated** by `build-unified-data.py` | Merged dataset: 110 providers (14 in both · 9 repo-only · 87 free-llm.com-only) |
 | `research/free-llm-vs-freellm.md` | Fork-authored research | Is free-llm.com the same site as freellm.net? GitHub sources, overlap verdict |
 | `research/free-llm-com-offerings-and-additions.md` | Fork-authored research | Crawl inventory of free-llm.com + prioritized backlog of what can be added to this repo |
+| `research/integrations-index.md` | Fork-authored index | Links free-llm.com’s 21 integration guides + this repo’s 3 tool guides |
+| `research/code-examples-index.md` | Fork-authored index (generated list) | Links 131 per-provider example folders in nejib1/Free-LLM (linked, not vendored) |
+| `research/upstream-pr-draft.md` | Fork-authored draft | Ready-to-paste PR text for upstream (root READMEs can only change via upstream) |
 | `research/provider-overlap.md` | **Generated** by `build-unified-data.py` | Matched / repo-only / free-llm.com-only provider tables — do not hand-edit |
 | `research/_sources/free-llm-com-providers.json` | **External snapshot** — `nejib1/Free-LLM` `data/providers.json` (MIT) | free-llm.com catalog: 101 providers / 578 models |
 | `research/_sources/freellm-net-status-upstream.json` | **External snapshot** — upstream `status.json` (MIT) | Upstream's Dec 28 snapshot, kept for comparison with this fork's Dec 13 root copy |
+| `research/_sources/free-tier-changelog.md` | **External snapshot** — `nejib1/Free-LLM` `FREE-TIER-CHANGELOG.md` (MIT) | free-llm.com’s dated free→paid change log (reference for what changed & when) |
 | `research/_sources/README.md` | Fork-original | Provenance + refresh commands for the snapshots above |
 
 Preview the website (any static server works, e.g.):

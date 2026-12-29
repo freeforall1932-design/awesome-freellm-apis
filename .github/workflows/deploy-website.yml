@@ -1,0 +1,53 @@
+# Publish fork-work/website/ to GitHub Pages — click-to-run.
+#
+# FIRST TIME ONLY (owner, ~30 seconds): repo -> Settings -> Pages ->
+#   Source: "GitHub Actions". (GitHub requires this one settings click;
+#   after that, deploys are automatic.)
+# THEN: merge the PR that adds this file to main; this workflow runs on
+#   that push automatically, and you can re-run it any time via
+#   Actions -> "Deploy unified website" -> Run workflow.
+# Live URL: https://freeforall1932-design.github.io/awesome-freellm-apis/
+#
+# This file lives at the repo root because GitHub only discovers workflows
+# in .github/workflows/ on the default branch (see fork-work/README.md §2).
+# The upstream sync bot never touches .github/workflows/.
+name: Deploy unified website
+
+"on":
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "fork-work/website/**"
+      - ".github/workflows/deploy-website.yml"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out fork main
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload website artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: fork-work/website
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

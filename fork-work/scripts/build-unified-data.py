@@ -216,6 +216,16 @@ def merge(a, b):
         "models_count_free_llm_com": b_models,
         "models_count": max([c for c in (a_models, b_models) if c], default=0),
         "top_models": top_models,
+        "models": [
+            {
+                "id": m.get("id"),
+                "name": m.get("name"),
+                "context": m.get("context"),
+                "vision": bool(m.get("vision")),
+                "kind": m.get("kind"),
+            }
+            for m in b_models_list
+        ],
         "max_context_tokens": ctx_tokens,
         "max_context_label": ctx_label,
         "base_url": (a.get("base_url") if a else None) or (b.get("openai_base_url") or b.get("base_url") if b else None),
