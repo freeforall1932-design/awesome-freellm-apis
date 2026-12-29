@@ -1,0 +1,108 @@
+# fork-work/ — everything in this fork that is NOT upstream's
+
+> **Rule of this folder:** the repo root is a pure mirror of upstream
+> (`open-free-llm-api/awesome-freellm-apis`). Every fork-specific addition lives
+> here, in additive files only, so the daily upstream sync can never conflict
+> with — or be blocked by — our work. This file is the ownership map: what
+> belongs to whom, and where.
+
+---
+
+## 1. Why upstream sync was blocked (diagnosed 2026-12-29)
+
+GitHub's **“Sync fork”** button refuses to update this fork. Evidence:
+
+| Check | Result |
+| :--- | :--- |
+| Fork parent | `open-free-llm-api/awesome-freellm-apis` (this repo is a fork of it) |
+| Compare `main...open-free-llm-api:main` | ❌ `404 — "No common ancestor between main and open-free-llm-api:main"` |
+| Upstream root commit | `547c9f7` “Initial commit”, 2026-05-10T15:03:44Z |
+| Fork root commit | `b2d2c53` “Initial commit”, **same timestamp, different SHA** |
+| Commits on fork `main` | 274 = 273 × `github-actions[bot]` sync + 1 × upstream maintainer — **zero fork-owner commits** |
+| Commits on upstream `main` | 319, same bot, continuing daily |
+| Fork snapshot | Stuck at **2026-12-13** (`eb7cfdf`, 23 providers / 296 models) |
+| Upstream now | **2026-12-28** status (21 providers / 256 models, +README.de/fr, +AMD) |
+
+**Root cause:** both histories were generated independently by the same daily
+sync bot (“chore: sync README from freellm.net data”), producing two unrelated
+“Initial commit” roots. With no shared ancestor, GitHub cannot fast-forward or
+merge — sync is permanently blocked, no matter who clicks the button. The bot
+then kept advancing upstream only, so the fork silently fell behind.
+
+### The fix (safe, loses nothing)
+
+Because fork `main` contains **only bot/upstream content**, it can be realigned
+to upstream in one move. Run locally (dry-run prints the plan):
+
+```bash
+bash fork-work/scripts/resync-fork-from-upstream.sh            # dry-run
+bash fork-work/scripts/resync-fork-from-upstream.sh --apply    # reset fork main → upstream/main
+```
+
+The script adds the `upstream` remote, saves a `backup-before-resync-<date>`
+branch, resets `main` to `upstream/main` and force-pushes with
+`--force-with-lease`. Afterwards “Sync fork” works again — **provided `main`
+stays a pure upstream mirror** (no direct bot/hand commits on fork `main%`),
+which is what the folder rule below guarantees.
+
+> Alternative: delete the fork and re-fork from upstream, then copy this
+> `fork-work/` folder in. The reset above is simpler and keeps the fork URL.
+
+---
+
+## 2. Who owns what at the repo root (upstream-synced — do not edit)
+
+The upstream bot regenerates these files daily. Manual edits here are
+overwritten or conflict on the next sync — exactly how fork work used to block
+updates. Run `scripts/check-sync-blockers.sh` before committing to catch this.
+
+| Root path | Owner | Notes |
+| :--- | :--- | :--- |
+| `README.md`, `README.de.md`, `README.fr.md`, `README.ja.md`, `README.ko.md`, `README.zh-CN.md`, `README.zh-TW.md` | Upstream bot (freellm.net data) | `de`/`fr` exist upstream already; they'll appear here after resync |
+| `STATUS.md`, `status.json` | Upstream bot | Provider health snapshot; spine of the unified dataset |
+| `assets/provider-logos-marquee.svg` | Upstream bot | Logo marquee used in READMEs |
+| `code-examples/claude-code.md`, `codex.md`, `cursor.md` | Upstream | Tool setup guides |
+| `CONTRIBUTING.md`, `LICENSE`, `.github/FUNDING.yml`, `.github/ISSUE_TEMPLATE/*`, `.github/PULL_REQUEST_TEMPLATE.md` | Upstream repo | Community files (no `.github/workflows/` in either repo — the bot pushes from outside) |
+
+---
+
+## 3. What's in fork-work/ (fork additions — and what each belongs to)
+
+| Path | Belongs to / origin | Purpose |
+| :--- | :--- | :--- |
+| `README.md` (this file) | Fork-original | Ownership map + sync-block diagnosis & fix |
+| `scripts/build-unified-data.py` | Fork-original | Merges repo-root `status.json` (freellm.net sync) with the free-llm.com catalog snapshot → unified dataset + overlap report |
+| `scripts/check-sync-blockers.sh` | Fork-original | Fails if any bot-owned root file was edited; run before committing |
+| `scripts/resync-fork-from-upstream.sh` | Fork-original | One-shot fix for the unrelated-history sync block (dry-run by default) |
+| `website/index.html`, `style.css`, `app.js` | Fork-original | Unified presentable website (both directories, filters, comparison, sync-fix note) |
+| `website/data.js`, `website/data/providers.json` | **Generated** by `build-unified-data.py` | Merged dataset: 110 providers (14 in both · 9 repo-only · 87 free-llm.com-only) |
+| `research/free-llm-vs-freellm.md` | Fork-authored research | Is free-llm.com the same site as freellm.net? GitHub sources, overlap verdict |
+| `research/free-llm-com-offerings-and-additions.md` | Fork-authored research | Crawl inventory of free-llm.com + prioritized backlog of what can be added to this repo |
+| `research/provider-overlap.md` | **Generated** by `build-unified-data.py` | Matched / repo-only / free-llm.com-only provider tables — do not hand-edit |
+| `research/_sources/free-llm-com-providers.json` | **External snapshot** — `nejib1/Free-LLM` `data/providers.json` (MIT) | free-llm.com catalog: 101 providers / 578 models |
+| `research/_sources/freellm-net-status-upstream.json` | **External snapshot** — upstream `status.json` (MIT) | Upstream's Dec 28 snapshot, kept for comparison with this fork's Dec 13 root copy |
+| `research/_sources/README.md` | Fork-original | Provenance + refresh commands for the snapshots above |
+
+Preview the website (any static server works, e.g.):
+
+```bash
+python3 -m http.server 8000 --bind 0.0.0.0 --directory fork-work/website
+# or just open fork-work/website/index.html — data.js is loaded inline, no fetch needed
+```
+
+Refresh the merged data after resyncing `main` or fetching newer snapshots:
+
+```bash
+python3 fork-work/scripts/build-unified-data.py
+bash fork-work/scripts/check-sync-blockers.sh
+```
+
+---
+
+## 4. Rules going forward
+
+1. **Root = upstream mirror.** Never hand-edit the bot-owned files in §2.
+2. **All fork work → `fork-work/`** on feature branches; `main` only ever moves via upstream sync.
+3. **Generated files** (`website/data.js`, `website/data/providers.json`, `research/provider-overlap.md`) are rebuilt by the script — never hand-edit.
+4. **Want a change in the READMEs?** Open a PR against `open-free-llm-api/awesome-freellm-apis` upstream — the bot regenerates them daily, so fork-side edits would be overwritten anyway.
+5. **After resyncing `main`**, re-run the builder: upstream's newer `status.json` (e.g. the new `amd` provider) will merge in automatically.

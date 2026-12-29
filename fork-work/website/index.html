@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free LLM APIs — Unified Directory</title>
+<meta name="description" content="Every free LLM API in one place: this repo's freellm.net-synced catalog merged with the free-llm.com directory. Compare providers, limits, signup requirements and models.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">⚡ FreeLLM <span>Unified</span></a>
+    <nav>
+      <a href="#directory">Directory</a>
+      <a href="#sources">Two sources</a>
+      <a href="#extra">What's extra</a>
+      <a href="#sync">Sync fix</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <h1>Every free LLM API, <span class="grad">unified.</span></h1>
+    <p class="lead">
+      One directory merging <strong>this repo's catalog</strong> (synced daily from
+      <a href="https://freellm.net" target="_blank" rel="noopener">freellm.net</a>) with the
+      <a href="https://free-llm.com" target="_blank" rel="noopener">free-llm.com</a> directory —
+      limits, signup requirements, models and API-key links side by side.
+    </p>
+    <div class="stat-row" id="stats" aria-live="polite">
+      <div class="stat"><strong id="st-unified">…</strong><span>providers unified</span></div>
+      <div class="stat"><strong id="st-repo">…</strong><span>in this repo</span></div>
+      <div class="stat"><strong id="st-flc">…</strong><span>on free-llm.com</span></div>
+      <div class="stat"><strong id="st-both">…</strong><span>in both</span></div>
+      <div class="stat"><strong id="st-local">…</strong><span>local tools</span></div>
+    </div>
+    <p class="hero-note" id="snapshot-note">Loading catalog snapshots…</p>
+  </section>
+
+  <!-- ================= DIRECTORY ================= -->
+  <section id="directory">
+    <h2>Provider directory</h2>
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search providers or models… (e.g. groq, whisper, embeddings)" aria-label="Search">
+      <div class="chip-group" id="source-chips" role="group" aria-label="Filter by source">
+        <button data-src="all" class="on">All</button>
+        <button data-src="both">In both</button>
+        <button data-src="repo">This repo only</button>
+        <button data-src="flc">free-llm.com only</button>
+      </div>
+      <select id="type-sel" aria-label="Provider type">
+        <option value="all">All types</option>
+        <option>API</option>
+        <option>Proxy</option>
+        <option>Trial Credits</option>
+        <option>Local</option>
+        <option>Chat App</option>
+      </select>
+      <select id="signup-sel" aria-label="Signup requirement">
+        <option value="all">Any signup</option>
+        <option value="no">No card</option>
+        <option value="registration">Free account</option>
+        <option value="phone_verification">Phone verification</option>
+        <option value="credit_card">Card required</option>
+        <option value="local">Local (no signup)</option>
+      </select>
+      <select id="sort-sel" aria-label="Sort">
+        <option value="curated">Sort: featured</option>
+        <option value="name">Name A–Z</option>
+        <option value="models">Most free models</option>
+        <option value="context">Largest context</option>
+      </select>
+      <label class="check"><input type="checkbox" id="openai-only"> OpenAI-compatible only</label>
+    </div>
+    <p class="result-count" id="result-count"></p>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>No providers match those filters. Try clearing the search.</p>
+    <noscript><p class="empty">This directory needs JavaScript (data.js). The raw dataset is at <a href="./data/providers.json">data/providers.json</a>.</p></noscript>
+  </section>
+
+  <!-- ================= TWO SOURCES ================= -->
+  <section id="sources">
+    <h2>Two directories, one mission — but not the same website</h2>
+    <p class="section-lead">
+      <a href="https://freellm.net" target="_blank" rel="noopener">freellm.net</a> and
+      <a href="https://free-llm.com" target="_blank" rel="noopener">free-llm.com</a> are independent projects
+      by different authors. This repo is a fork of the freellm.net side; free-llm.com is powered by a
+      different GitHub repo. They overlap on the big providers and diverge everywhere else — which is
+      exactly why merging them is useful.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th></th><th>This repo's side (freellm.net)</th><th>free-llm.com</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Website</td><td><a href="https://freellm.net" target="_blank" rel="noopener">freellm.net</a></td><td><a href="https://free-llm.com" target="_blank" rel="noopener">free-llm.com</a></td></tr>
+          <tr><td>GitHub source</td><td><a href="https://github.com/open-free-llm-api/awesome-freellm-apis" target="_blank" rel="noopener">open-free-llm-api/awesome-freellm-apis</a> (this repo is a fork of it)</td><td><a href="https://github.com/nejib1/Free-LLM" target="_blank" rel="noopener">nejib1/Free-LLM</a></td></tr>
+          <tr><td>Providers</td><td>23 in this repo's snapshot</td><td>101</td></tr>
+          <tr><td>Free models</td><td>296</td><td>578</td></tr>
+          <tr><td>Updates</td><td>Daily bot sync → README ×7 languages + STATUS.md + status.json</td><td>Daily live checks + nightly catalog rebuild</td></tr>
+          <tr><td>Status checks</td><td>Snapshot in STATUS.md / dashboard</td><td>/status with 30-day history &amp; real-request tests</td></tr>
+          <tr><td>Local tools</td><td>Ollama Cloud (hosted) only</td><td>9 local runners (Ollama, LM Studio, Jan, llama.cpp…)</td></tr>
+          <tr><td>Gateway tool</td><td><a href="https://github.com/open-free-llm-api/lapwing" target="_blank" rel="noopener">Lapwing</a> desktop app w/ 429 failover</td><td><a href="https://free-llm.com/router" target="_blank" rel="noopener">Free-LLM Router</a> CLI w/ failover</td></tr>
+          <tr><td>License</td><td colspan="2">MIT (both) — data here is merged under MIT with attribution below</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= WHAT'S EXTRA ================= -->
+  <section id="extra">
+    <h2>What free-llm.com offers that this repo doesn't</h2>
+    <p class="section-lead">From crawling free-llm.com and its GitHub source (nejib1/Free-LLM). “Here” = already in this unified page; “Proposed” = candidates to add to this repo (see <code>fork-work/research/</code>).</p>
+    <div class="feature-grid">
+      <article class="feature"><h3>87 additional providers</h3><p>Regional clouds, research gateways and trial-credit APIs the freellm.net sync doesn't track (AI Horde, Requesty, Cerebras, Fireworks, IBM watsonx, SEA-LION…).</p><span class="pill ok">Here</span></article>
+      <article class="feature"><h3>Local / self-hosted category</h3><p>9 free local runners — Ollama, LM Studio, Jan.ai, llama.cpp, GPT4All, KoboldCpp, Llamafile, Text Generation WebUI, BentoML.</p><span class="pill ok">Here</span></article>
+      <article class="feature"><h3>Renewing vs trial-credit split</h3><p>Every provider is classed <em>permanent / renewable / trial_credit</em> so you know what lasts. Trial-only entries are badged on the cards.</p><span class="pill ok">Here</span></article>
+      <article class="feature"><h3>Model-level data</h3><p>Context size, vision and kind (chat / audio / embeddings) per model, plus top-model picks per provider.</p><span class="pill ok">Here</span></article>
+      <article class="feature"><h3>Compare tool</h3><p><a href="https://free-llm.com/compare" target="_blank" rel="noopener">free-llm.com/compare</a> — side-by-side provider comparison.</p><span class="pill mid">Filters here ≈ basic compare</span></article>
+      <article class="feature"><h3>30-day status history</h3><p><a href="https://free-llm.com/status" target="_blank" rel="noopener">/status</a> keeps uptime history and answer times; this repo only snapshots one day in STATUS.md.</p><span class="pill todo">Proposed</span></article>
+      <article class="feature"><h3>Free-tier changelog + RSS</h3><p><code>FREE-TIER-CHANGELOG.md</code> tracks free→paid changes (e.g. GitHub Models retiring, Cerebras ending its no-card tier).</p><span class="pill todo">Proposed</span></article>
+      <article class="feature"><h3>Guides library</h3><p><a href="https://free-llm.com/guides/best-free-llm-apis-2026" target="_blank" rel="noopener">Guides</a> on rate limits, fallback systems, coding models, vision &amp; embeddings APIs.</p><span class="pill link">Link out</span></article>
+      <article class="feature"><h3>21 integration guides</h3><p>Claude Code, Codex, Cursor, OpenCode, Aider, Continue, Zed, JetBrains, Open WebUI, MCP and more at <a href="https://free-llm.com/integrations" target="_blank" rel="noopener">/integrations</a>.</p><span class="pill link">Link out</span></article>
+      <article class="feature"><h3>Free-LLM Router</h3><p>One local OpenAI/Anthropic-compatible endpoint over all your free keys with automatic failover (<a href="https://free-llm.com/router" target="_blank" rel="noopener">/router</a>) — the free-llm.com analogue of Lapwing.</p><span class="pill link">Link out</span></article>
+      <article class="feature"><h3>Starter apps</h3><p>Repo <code>apps/</code>: web chat, Telegram bot, YouTube summarizer, chat-with-PDF, code review, commit messages, voice notes…</p><span class="pill todo">Proposed</span></article>
+      <article class="feature"><h3>JSON feed + Agent Skill</h3><p>The whole catalog as JSON plus an agent skill (<code>skills/free-llm-apis</code>). This page ships the merged equivalent: <a href="./data/providers.json">data/providers.json</a>.</p><span class="pill ok">Here</span></article>
+      <article class="feature"><h3>Per-provider code examples</h3><p>~90 <code>code-examples/&lt;provider&gt;/</code> folders in the nejib1 repo vs 3 tool guides here.</p><span class="pill todo">Proposed</span></article>
+      <article class="feature"><h3>Community layer</h3><p>Vote on providers, submit new ones, propose data edits, report dead free tiers, Hall of Fame (<a href="https://free-llm.com/hall-of-fame" target="_blank" rel="noopener">/hall-of-fame</a>).</p><span class="pill todo">Proposed</span></article>
+    </div>
+
+    <h3 class="sub-h">What the freellm.net side offers back</h3>
+    <div class="feature-grid">
+      <article class="feature"><h3>Daily-synced GitHub READMEs</h3><p>Structured tables in 7 languages, regenerated every day from freellm.net data (bot commits you can diff).</p><span class="pill ok">This repo</span></article>
+      <article class="feature"><h3>Machine-readable status.json</h3><p>Provider health + base URLs + key links as JSON — the spine of the merge behind this page.</p><span class="pill ok">This repo</span></article>
+      <article class="feature"><h3>Playground &amp; config generator</h3><p>Test models in the browser and generate one-click configs for Claude Code / Cursor / Codex at freellm.net.</p><span class="pill link">freellm.net</span></article>
+      <article class="feature"><h3>Lapwing desktop gateway</h3><p>Local endpoint <code>127.0.0.1:8399</code> over your free keys with 429 failover (<a href="https://github.com/open-free-llm-api/lapwing" target="_blank" rel="noopener">open-free-llm-api/lapwing</a>).</p><span class="pill link">freellm.net</span></article>
+    </div>
+  </section>
+
+  <!-- ================= SYNC FIX ================= -->
+  <section id="sync">
+    <div class="callout">
+      <h2>🔧 Why “Sync fork” was blocked — and the fix</h2>
+      <p>
+        This fork and its upstream parent (<a href="https://github.com/open-free-llm-api/awesome-freellm-apis" target="_blank" rel="noopener">open-free-llm-api/awesome-freellm-apis</a>)
+        have <strong>no common ancestor</strong>: both histories start with an “Initial commit” at the exact same
+        timestamp (2026-05-10 15:03:44Z) but with different SHAs (<code>547c9f7</code> upstream vs <code>b2d2c53</code> here),
+        because the daily sync bot generated each repo's history independently. GitHub therefore refuses
+        to sync (“No common ancestor between main and open-free-llm-api:main”), and the fork froze at its
+        2026-12-13 snapshot while upstream moved on.
+      </p>
+      <p>
+        <strong>Fix (prepared in this repo, run locally):</strong> every commit on fork <code>main</code> is bot/upstream content
+        (273 bot + 1 upstream-maintainer commits, zero fork-owner commits), so resetting fork <code>main</code> to
+        <code>upstream/main</code> loses nothing. Run <code>fork-work/scripts/resync-fork-from-upstream.sh --apply</code> locally,
+        keep <code>main</code> a pure upstream mirror afterwards, and put all fork work in <code>fork-work/</code> —
+        the daily bot only regenerates the root READMEs / STATUS.md / status.json, so additive files there
+        can never block a sync again. Full details: <code>fork-work/README.md</code>.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>
+      Data sources (both MIT):
+      <a href="https://github.com/open-free-llm-api/awesome-freellm-apis" target="_blank" rel="noopener">open-free-llm-api/awesome-freellm-apis</a>
+      via <a href="https://freellm.net" target="_blank" rel="noopener">freellm.net</a> ·
+      <a href="https://github.com/nejib1/Free-LLM" target="_blank" rel="noopener">nejib1/Free-LLM</a>
+      via <a href="https://free-llm.com" target="_blank" rel="noopener">free-llm.com</a>.
+      Built in <code>fork-work/website/</code> of <a href="https://github.com/freeforall1932-design/awesome-freellm-apis" target="_blank" rel="noopener">freeforall1932-design/awesome-freellm-apis</a> — regenerate with <code>scripts/build-unified-data.py</code>.
+    </p>
+    <p class="fine">Free tiers change limits and retire models constantly — always confirm at the provider before building on a quota. “Trial credits” providers eventually ask for a card; “renewing” ones reset daily/monthly.</p>
+  </div>
+</footer>
+
+<script src="./data.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
