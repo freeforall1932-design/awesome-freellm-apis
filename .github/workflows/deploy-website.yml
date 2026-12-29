@@ -38,10 +38,16 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Check out fork main
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+        with:
+          # Creates the Pages site (source: GitHub Actions) if it doesn't
+          # exist yet, so the first deploy works without a Settings visit.
+          # Fallback if your token/permissions deny this: Settings -> Pages
+          # -> Source: "GitHub Actions", then re-run this workflow.
+          enablement: true
 
       - name: Upload website artifact
         uses: actions/upload-pages-artifact@v3
