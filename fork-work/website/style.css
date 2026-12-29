@@ -106,3 +106,18 @@ td:first-child{font-weight:700;white-space:nowrap}
 .callout p{color:#44403c}
 footer{margin-top:56px;border-top:1px solid var(--line);background:#fff;padding:26px 0 34px;color:var(--muted);font-size:.92rem}
 footer .fine{font-size:.85rem}
+
+/* status sparkline */
+.history-row{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.85rem}
+.history-row svg{flex:0 0 auto;background:#f3f4fb;border:1px solid var(--line);border-radius:8px}
+
+/* compare tray + table */
+.card.pinned{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft),var(--shadow)}
+.compare-btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.compare-btn:disabled{opacity:.45;cursor:not-allowed}
+#compare-tray{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:30;display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:999px;box-shadow:0 10px 30px rgba(23,26,38,.18);padding:10px 16px;max-width:calc(100vw - 24px);flex-wrap:wrap;justify-content:center}
+#compare-tray span{font-weight:700;font-size:.9rem}
+.cmp-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cmp-head button{border:1px solid var(--line);background:#fff;border-radius:999px;width:26px;height:26px;cursor:pointer;font-weight:800;line-height:1}
+.cmp-attr{font-weight:700;color:var(--muted);white-space:nowrap}
+td code{word-break:break-all}

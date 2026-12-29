@@ -3,6 +3,9 @@
   "use strict";
   var META = window.UNIFIED_META || {};
   var PROVIDERS = window.UNIFIED_PROVIDERS || [];
+  var HISTORY = window.UNIFIED_STATUS_HISTORY || {};
+  var BY_SLUG = {};
+  PROVIDERS.forEach(function (p) { BY_SLUG[p.slug] = p; });
   var stats = META.stats || {};
 
   function $(id) { return document.getElementById(id); }
@@ -50,10 +53,25 @@
     return '<span class="badge ' + cls + '">● ' + esc(p.status_repo) + "</span>";
   }
 
+  function sparkline(p) {
+    var pts = HISTORY[p.slug] || [];
+    if (pts.length < 2) return "";
+    var yOf = { Operational: 4, Degraded: 12, Offline: 20 };
+    var coords = pts.map(function (pt, i) {
+      var y = yOf[pt.status] != null ? yOf[pt.status] : 12;
+      return ((i * 72) / (pts.length - 1)).toFixed(1) + "," + y;
+    }).join(" ");
+    var op = pts.filter(function (pt) { return pt.status === "Operational"; }).length;
+    var range = pts[0].date + " \u2192 " + pts[pts.length - 1].date;
+    return '<div class="history-row"><svg width="72" height="24" viewBox="0 0 72 24" aria-hidden="true"><title>' +
+      esc(range) + '</title><polyline points="' + coords + '" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linejoin="round"/></svg>' +
+      "<span>" + pts.length + " status checks \u00b7 " + op + "/" + pts.length + " operational</span></div>";
+  }
+
   /* ---- card ---- */
   function card(p) {
     var titleLink = p.page_url || p.website || p.key_url;
-    var h = '<article class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">';
+    var h = '<article class="card' + (PINNED.indexOf(p.slug) !== -1 ? " pinned" : "") + '"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">';
     h += "<h3>" + (titleLink ? '<a href="' + esc(titleLink) + '" target="_blank" rel="noopener">' + esc(p.name) + " ↗</a>" : esc(p.name)) + "</h3></div>";
     h += '<div class="badges">' + sourceBadge(p);
     if (p.type) h += '<span class="badge b-type">' + esc(p.type) + "</span>";
@@ -82,14 +100,93 @@
     }
     h += "<span><strong>" + esc(p.models_count || 0) + "</strong> free models" + countNote + "</span>";
     if (p.max_context_label) h += "<span>Up to <strong>" + esc(p.max_context_label) + "</strong> context</span>";
-    h += "</div>";
+    h += "</div>" + sparkline(p);
 
     h += '<div class="actions">';
     if (p.page_url) h += '<a class="btn primary" href="' + esc(p.page_url) + '" target="_blank" rel="noopener">Provider page</a>';
     if (p.key_url && p.key_url !== p.page_url) h += '<a class="btn" href="' + esc(p.key_url) + '" target="_blank" rel="noopener">Get API key ↗</a>';
     if (p.website && p.website !== p.page_url) h += '<a class="btn" href="' + esc(p.website) + '" target="_blank" rel="noopener">Website ↗</a>';
+    var pinnedNow = PINNED.indexOf(p.slug) !== -1;
+    h += '<button type="button" class="btn compare-btn' + (pinnedNow ? " on" : "") + '" data-compare="' + esc(p.slug) + '"' +
+      (!pinnedNow && PINNED.length >= 3 ? " disabled" : "") + ">" + (pinnedNow ? "\u2713 Pinned" : "\uff0b Compare") + "</button>";
     h += "</div></article>";
     return h;
+  }
+
+  /* ---- compare tray (pin up to 3 providers) ---- */
+  var PINNED = [];
+  function bySlug(slug) { return BY_SLUG[slug] || null; }
+  function sourceText(p) {
+    if (p.in_repo && p.in_free_llm_com) return "In both directories";
+    if (p.in_repo) return "This repo only";
+    return "free-llm.com only";
+  }
+  function tierText(p) {
+    if (p.free_tier === "trial_credits") return "Trial credits only" + (p.category ? " (" + p.category + ")" : "");
+    if (p.free_tier === "truly_free") return "Renewing free tier" + (p.category ? " (" + p.category + ")" : "");
+    return p.category || "\u2014";
+  }
+  function toggleCompare(slug) {
+    var i = PINNED.indexOf(slug);
+    if (i !== -1) PINNED.splice(i, 1);
+    else if (PINNED.length < 3) PINNED.push(slug);
+    else return;
+    renderTray();
+    renderCompare();
+    render();
+  }
+  function renderTray() {
+    var tray = $("compare-tray");
+    tray.hidden = PINNED.length === 0;
+    document.body.style.paddingBottom = PINNED.length ? "96px" : "";
+    if (PINNED.length) {
+      $("tray-label").textContent = "Pin " + PINNED.length + "/3: " +
+        PINNED.map(function (s) { var p = bySlug(s); return p ? p.name : s; }).join(" \u00b7 ");
+    }
+  }
+  function renderCompare() {
+    var sec = $("compare");
+    if (!PINNED.length) { sec.hidden = true; return; }
+    var items = PINNED.map(bySlug).filter(Boolean);
+    var rows = [
+      ["Source", function (p) { return esc(sourceText(p)); }],
+      ["Type", function (p) { return esc(p.type || "\u2014"); }],
+      ["Signup", function (p) { return esc(p.signup_label || "\u2014"); }],
+      ["Free tier", function (p) { return esc(tierText(p)); }],
+      ["Limits", function (p) { return esc(p.limits_text || p.rate_limit || p.tagline || "\u2014"); }],
+      ["Free models", function (p) {
+        var t = String(p.models_count || 0);
+        if (p.in_repo && p.in_free_llm_com && p.models_count_repo !== p.models_count_free_llm_com) {
+          t += " (repo " + p.models_count_repo + " \u00b7 free-llm.com " + p.models_count_free_llm_com + ")";
+        }
+        return esc(t);
+      }],
+      ["Top models", function (p) { return esc((p.top_models || []).join(", ") || "\u2014"); }],
+      ["Max context", function (p) { return esc(p.max_context_label || "\u2014"); }],
+      ["Repo status", function (p) { return esc(p.in_repo ? (p.status_repo || "\u2014") : "Not in repo snapshot"); }],
+      ["OpenAI-compatible", function (p) { return p.openai_compatible == null ? "\u2014" : (p.openai_compatible ? "Yes" : "No"); }],
+      ["Base URL", function (p) { return p.base_url ? "<code>" + esc(p.base_url) + "</code>" : "\u2014"; }],
+      ["Links", function (p) {
+        var a = "";
+        if (p.page_url) a += '<a class="btn primary" href="' + esc(p.page_url) + '" target="_blank" rel="noopener">Provider page</a> ';
+        if (p.key_url && p.key_url !== p.page_url) a += '<a class="btn" href="' + esc(p.key_url) + '" target="_blank" rel="noopener">Get key \u2197</a> ';
+        if (p.website && p.website !== p.page_url) a += '<a class="btn" href="' + esc(p.website) + '" target="_blank" rel="noopener">Website \u2197</a>';
+        return a || "\u2014";
+      }]
+    ];
+    var h = "<table><thead><tr><th>Attribute</th>";
+    items.forEach(function (p) {
+      h += '<th><div class="cmp-head"><span>' + esc(p.name) + '</span><button type="button" data-compare-remove="' + esc(p.slug) + '" aria-label="Remove ' + esc(p.name) + '">\u00d7</button></div></th>';
+    });
+    h += "</tr></thead><tbody>";
+    rows.forEach(function (r) {
+      h += '<tr><td class="cmp-attr">' + esc(r[0]) + "</td>";
+      items.forEach(function (p) { h += "<td>" + r[1](p) + "</td>"; });
+      h += "</tr>";
+    });
+    h += "</tbody></table>";
+    $("compare-wrap").innerHTML = h;
+    sec.hidden = false;
   }
 
   /* ---- filtering ---- */
@@ -137,5 +234,25 @@
   $("sort-sel").addEventListener("change", function (e) { state.sort = e.target.value; render(); });
   $("openai-only").addEventListener("change", function (e) { state.openaiOnly = e.target.checked; render(); });
 
+  $("grid").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-compare]");
+    if (b) toggleCompare(b.dataset.compare);
+  });
+  $("compare-wrap").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-compare-remove]");
+    if (b) toggleCompare(b.dataset.remove);
+  });
+  $("tray-view").addEventListener("click", function () {
+    $("compare").scrollIntoView({ behavior: "smooth" });
+  });
+  $("tray-clear").addEventListener("click", function () {
+    PINNED.length = 0;
+    renderTray();
+    renderCompare();
+    render();
+  });
+
+  renderTray();
+  renderCompare();
   render();
 })();

@@ -31,6 +31,7 @@ B_PATH = FORK / "research" / "_sources" / "free-llm-com-providers.json"
 OUT_JSON = FORK / "website" / "data" / "providers.json"
 OUT_JS = FORK / "website" / "data.js"
 OUT_OVERLAP = FORK / "research" / "provider-overlap.md"
+HISTORY_DIR = FORK / "status-history"  # daily status.json snapshots (see status-history/README.md)
 
 # this-repo slug -> free-llm.com slug (same provider, different slug)
 ALIASES = {
@@ -126,12 +127,19 @@ def main():
         },
     }
 
+    status_history = load_status_history()
+    meta["status_history"] = {
+        "snapshots": sorted({pt["date"] for pts in status_history.values() for pt in pts}),
+        "points": sum(len(pts) for pts in status_history.values()),
+    }
+
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
-    payload = {"meta": meta, "providers": unified}
+    payload = {"meta": meta, "providers": unified, "status_history": status_history}
     OUT_JSON.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     OUT_JS.write_text(
         "window.UNIFIED_META = " + json.dumps(meta, ensure_ascii=False) + ";\n"
-        "window.UNIFIED_PROVIDERS = " + json.dumps(unified, ensure_ascii=False) + ";\n",
+        "window.UNIFIED_PROVIDERS = " + json.dumps(unified, ensure_ascii=False) + ";\n"
+        "window.UNIFIED_STATUS_HISTORY = " + json.dumps(status_history, ensure_ascii=False) + ";\n",
         encoding="utf-8",
     )
     write_overlap(OUT_OVERLAP, meta, matched, a_only, b_only)
@@ -235,6 +243,32 @@ def merge(a, b):
         "openai_compatible": openai_compat,
         "anonymous_key": bool(b and b.get("anonymous_key")),
         "needs": (b.get("needs") if b else []),
+    }
+
+
+def load_status_history():
+    """Daily repo-status snapshots -> {unified_slug: [{date, status}, ...]}.
+
+    Snapshot slugs are this-repo slugs; map them to unified slugs via ALIASES
+    (e.g. groq -> groq-cloud) so history lands on the merged provider cards.
+    """
+    by_slug = {}
+    if HISTORY_DIR.exists():
+        for path in sorted(HISTORY_DIR.glob("*.json")):
+            try:
+                doc = json.loads(path.read_text(encoding="utf-8"))
+            except (ValueError, OSError):
+                continue
+            date = (doc.get("generated_at") or path.stem)[:10]
+            for prov in doc.get("providers", []):
+                repo_slug = prov.get("slug") or ""
+                if not repo_slug or not prov.get("status"):
+                    continue
+                slug = ALIASES.get(repo_slug, repo_slug)
+                by_slug.setdefault(slug, {})[date] = prov["status"]
+    return {
+        slug: [{"date": d, "status": by_slug[slug][d]} for d in sorted(by_slug[slug])]
+        for slug in sorted(by_slug)
     }
 
 

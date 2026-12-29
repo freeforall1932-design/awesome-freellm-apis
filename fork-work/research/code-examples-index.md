@@ -1,142 +1,140 @@
-# Per-provider code examples index — nejib1/Free-LLM (linked, not vendored)
+# Per-provider code examples — vendored locally + upstream links
 
-Generated 2026-12-29 from the `code-examples/` directory of
-[nejib1/Free-LLM](https://github.com/nejib1/Free-LLM) (MIT) — **131 folders**.
-These are free-llm.com's per-provider snippets (Python/JS/curl per provider,
-plus a `frameworks/` folder). They are linked rather than copied so they stay
-in sync with upstream; credit belongs to the Free-LLM project. This repo's own
-tool guides live at repo-root `code-examples/` (claude-code / codex / cursor).
+131 folders vendored at [`fork-work/free-llm-com/code-examples/`](../free-llm-com/code-examples/)
+from [nejib1/Free-LLM](https://github.com/nejib1/Free-LLM) (MIT, imported commit `8491f5c`, 2026-12-29).
+Vendored by PR #3; refresh by re-copying from a fresh clone (see `fork-work/free-llm-com/PROVENANCE.md`).
+This repo's own tool guides remain at repo-root `code-examples/` (claude-code / codex / cursor).
 
-| Provider folder | Examples |
-| :--- | :--- |
-| `aethercomputee` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/aethercomputee> |
-| `agnes-ai` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/agnes-ai> |
-| `ai-horde` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/ai-horde> |
-| `ai21-labs` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/ai21-labs> |
-| `aihubmix` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/aihubmix> |
-| `aion-labs` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/aion-labs> |
-| `amd-radeon-cloud-china` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/amd-radeon-cloud-china> |
-| `amd-token-lab` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/amd-token-lab> |
-| `ant-digital-dtmaas` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/ant-digital-dtmaas> |
-| `architect-inference` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/architect-inference> |
-| `arka-builditomi` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/arka-builditomi> |
-| `arli-ai` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/arli-ai> |
-| `axforge` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/axforge> |
-| `baichuan` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/baichuan> |
-| `baseten` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/baseten> |
-| `bazaarlink` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/bazaarlink> |
-| `bentoml` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/bentoml> |
-| `bf16` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/bf16> |
-| `bytez` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/bytez> |
-| `cerebras` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/cerebras> |
-| `cerebrium` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/cerebrium> |
-| `chutes-ai` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/chutes-ai> |
-| `clod` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/clod> |
-| `cloudflare-workers-ai` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/cloudflare-workers-ai> |
-| `cohere` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/cohere> |
-| `coze` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/coze> |
-| `dahl-inference` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/dahl-inference> |
-| `deepinfra` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/deepinfra> |
-| `deepseek` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/deepseek> |
-| `dl-new` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/dl-new> |
-| `droprouter` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/droprouter> |
-| `edgeone-makers` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/edgeone-makers> |
-| `fireworks-ai` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/fireworks-ai> |
-| `flopmesh` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/flopmesh> |
-| `frameworks` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/frameworks> |
-| `freeinference` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/freeinference> |
-| `friendli-ai` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/friendli-ai> |
-| `github-models` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/github-models> |
-| `glhf-chat` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/glhf-chat> |
-| `gonka-broker` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/gonka-broker> |
-| `google-ai-studio` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/google-ai-studio> |
-| `gpt4all` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/gpt4all> |
-| `grok-xai` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/grok-xai> |
-| `groq-cloud` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/groq-cloud> |
-| `hackrouter` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/hackrouter> |
-| `heli` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/heli> |
-| `hetzner-inference` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/hetzner-inference> |
-| `hpc-ai` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/hpc-ai> |
-| `huggingface-inference` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/huggingface-inference> |
-| `hyperbolic` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/hyperbolic> |
-| `ibm-watsonx` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/ibm-watsonx> |
-| `iflytek-spark` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/iflytek-spark> |
-| `inception-labs` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/inception-labs> |
-| `inferaft` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/inferaft> |
-| `inferbase` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/inferbase> |
-| `infercom` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/infercom> |
-| `inference-net` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/inference-net> |
-| `inpherio` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/inpherio> |
-| `iteracompute` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/iteracompute> |
-| `jan-ai` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/jan-ai> |
-| `jina-ai` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/jina-ai> |
-| `kado` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/kado> |
-| `kilo-gateway` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/kilo-gateway> |
-| `kiosapi` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/kiosapi> |
-| `kluster-ai` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/kluster-ai> |
-| `koboldcpp` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/koboldcpp> |
-| `krafton-raon` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/krafton-raon> |
-| `lepton-ai` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/lepton-ai> |
-| `liquid-ai` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/liquid-ai> |
-| `llama-cpp` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/llama-cpp> |
-| `llamafile` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/llamafile> |
-| `llm-kiwi` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/llm-kiwi> |
-| `llm7-io` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/llm7-io> |
-| `llmtr` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/llmtr> |
-| `lm-studio` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/lm-studio> |
-| `meganova` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/meganova> |
-| `mistral-ai` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/mistral-ai> |
-| `mixlayer` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/mixlayer> |
-| `moark` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/moark> |
-| `modelscope` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/modelscope> |
-| `munito-ai` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/munito-ai> |
-| `nebius` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/nebius> |
-| `nous-portal` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/nous-portal> |
-| `novita-ai` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/novita-ai> |
-| `nscale` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/nscale> |
-| `nvidia-nim` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/nvidia-nim> |
-| `oaklm` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/oaklm> |
-| `ollama` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/ollama> |
-| `ollama-cloud` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/ollama-cloud> |
-| `onomeo` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/onomeo> |
-| `openrouter` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/openrouter> |
-| `opentyphoon` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/opentyphoon> |
-| `orcarouter` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/orcarouter> |
-| `ovh-ai` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/ovh-ai> |
-| `plugsky` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/plugsky> |
-| `poixe-aipoixe-ai` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/poixe-aipoixe-ai> |
-| `pollinations-ai` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/pollinations-ai> |
-| `public-ai` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/public-ai> |
-| `qwen-alibaba` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/qwen-alibaba> |
-| `regolo-ai` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/regolo-ai> |
-| `replicate` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/replicate> |
-| `requesty` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/requesty> |
-| `routeway` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/routeway> |
-| `runcrate` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/runcrate> |
-| `sail-research` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/sail-research> |
-| `sambanova` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/sambanova> |
-| `sarvam-ai` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/sarvam-ai> |
-| `scaleway` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/scaleway> |
-| `sea-lion` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/sea-lion> |
-| `sensenova` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/sensenova> |
-| `siliconflow` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/siliconflow> |
-| `simplellm` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/simplellm> |
-| `supertoken` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/supertoken> |
-| `tencent-tokenhub` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/tencent-tokenhub> |
-| `tensornet-app` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/tensornet-app> |
-| `text-generation-webui` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/text-generation-webui> |
-| `together-ai` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/together-ai> |
-| `token-harbor` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/token-harbor> |
-| `uncensoredlabs` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/uncensoredlabs> |
-| `upstage` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/upstage> |
-| `vaaya` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/vaaya> |
-| `venice-ai` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/venice-ai> |
-| `vercel-ai-gateway` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/vercel-ai-gateway> |
-| `vertex-ai-express` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/vertex-ai-express> |
-| `vlm-run` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/vlm-run> |
-| `volcengine-ark` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/volcengine-ark> |
-| `voyage-ai` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/voyage-ai> |
-| `yi-ai` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/yi-ai> |
-| `z-ai` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/z-ai> |
-| `zhipu-bigmodel` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/zhipu-bigmodel> |
-| `zro` | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/zro> |
+| Provider folder | Vendored here | Upstream source |
+| :--- | :--- | :--- |
+| `aethercomputee` | [`code-examples/aethercomputee/`](../free-llm-com/code-examples/aethercomputee/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/aethercomputee> |
+| `agnes-ai` | [`code-examples/agnes-ai/`](../free-llm-com/code-examples/agnes-ai/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/agnes-ai> |
+| `ai-horde` | [`code-examples/ai-horde/`](../free-llm-com/code-examples/ai-horde/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/ai-horde> |
+| `ai21-labs` | [`code-examples/ai21-labs/`](../free-llm-com/code-examples/ai21-labs/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/ai21-labs> |
+| `aihubmix` | [`code-examples/aihubmix/`](../free-llm-com/code-examples/aihubmix/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/aihubmix> |
+| `aion-labs` | [`code-examples/aion-labs/`](../free-llm-com/code-examples/aion-labs/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/aion-labs> |
+| `amd-radeon-cloud-china` | [`code-examples/amd-radeon-cloud-china/`](../free-llm-com/code-examples/amd-radeon-cloud-china/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/amd-radeon-cloud-china> |
+| `amd-token-lab` | [`code-examples/amd-token-lab/`](../free-llm-com/code-examples/amd-token-lab/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/amd-token-lab> |
+| `ant-digital-dtmaas` | [`code-examples/ant-digital-dtmaas/`](../free-llm-com/code-examples/ant-digital-dtmaas/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/ant-digital-dtmaas> |
+| `architect-inference` | [`code-examples/architect-inference/`](../free-llm-com/code-examples/architect-inference/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/architect-inference> |
+| `arka-builditomi` | [`code-examples/arka-builditomi/`](../free-llm-com/code-examples/arka-builditomi/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/arka-builditomi> |
+| `arli-ai` | [`code-examples/arli-ai/`](../free-llm-com/code-examples/arli-ai/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/arli-ai> |
+| `axforge` | [`code-examples/axforge/`](../free-llm-com/code-examples/axforge/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/axforge> |
+| `baichuan` | [`code-examples/baichuan/`](../free-llm-com/code-examples/baichuan/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/baichuan> |
+| `baseten` | [`code-examples/baseten/`](../free-llm-com/code-examples/baseten/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/baseten> |
+| `bazaarlink` | [`code-examples/bazaarlink/`](../free-llm-com/code-examples/bazaarlink/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/bazaarlink> |
+| `bentoml` | [`code-examples/bentoml/`](../free-llm-com/code-examples/bentoml/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/bentoml> |
+| `bf16` | [`code-examples/bf16/`](../free-llm-com/code-examples/bf16/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/bf16> |
+| `bytez` | [`code-examples/bytez/`](../free-llm-com/code-examples/bytez/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/bytez> |
+| `cerebras` | [`code-examples/cerebras/`](../free-llm-com/code-examples/cerebras/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/cerebras> |
+| `cerebrium` | [`code-examples/cerebrium/`](../free-llm-com/code-examples/cerebrium/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/cerebrium> |
+| `chutes-ai` | [`code-examples/chutes-ai/`](../free-llm-com/code-examples/chutes-ai/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/chutes-ai> |
+| `clod` | [`code-examples/clod/`](../free-llm-com/code-examples/clod/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/clod> |
+| `cloudflare-workers-ai` | [`code-examples/cloudflare-workers-ai/`](../free-llm-com/code-examples/cloudflare-workers-ai/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/cloudflare-workers-ai> |
+| `cohere` | [`code-examples/cohere/`](../free-llm-com/code-examples/cohere/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/cohere> |
+| `coze` | [`code-examples/coze/`](../free-llm-com/code-examples/coze/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/coze> |
+| `dahl-inference` | [`code-examples/dahl-inference/`](../free-llm-com/code-examples/dahl-inference/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/dahl-inference> |
+| `deepinfra` | [`code-examples/deepinfra/`](../free-llm-com/code-examples/deepinfra/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/deepinfra> |
+| `deepseek` | [`code-examples/deepseek/`](../free-llm-com/code-examples/deepseek/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/deepseek> |
+| `dl-new` | [`code-examples/dl-new/`](../free-llm-com/code-examples/dl-new/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/dl-new> |
+| `droprouter` | [`code-examples/droprouter/`](../free-llm-com/code-examples/droprouter/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/droprouter> |
+| `edgeone-makers` | [`code-examples/edgeone-makers/`](../free-llm-com/code-examples/edgeone-makers/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/edgeone-makers> |
+| `fireworks-ai` | [`code-examples/fireworks-ai/`](../free-llm-com/code-examples/fireworks-ai/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/fireworks-ai> |
+| `flopmesh` | [`code-examples/flopmesh/`](../free-llm-com/code-examples/flopmesh/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/flopmesh> |
+| `frameworks` | [`code-examples/frameworks/`](../free-llm-com/code-examples/frameworks/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/frameworks> |
+| `freeinference` | [`code-examples/freeinference/`](../free-llm-com/code-examples/freeinference/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/freeinference> |
+| `friendli-ai` | [`code-examples/friendli-ai/`](../free-llm-com/code-examples/friendli-ai/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/friendli-ai> |
+| `github-models` | [`code-examples/github-models/`](../free-llm-com/code-examples/github-models/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/github-models> |
+| `glhf-chat` | [`code-examples/glhf-chat/`](../free-llm-com/code-examples/glhf-chat/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/glhf-chat> |
+| `gonka-broker` | [`code-examples/gonka-broker/`](../free-llm-com/code-examples/gonka-broker/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/gonka-broker> |
+| `google-ai-studio` | [`code-examples/google-ai-studio/`](../free-llm-com/code-examples/google-ai-studio/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/google-ai-studio> |
+| `gpt4all` | [`code-examples/gpt4all/`](../free-llm-com/code-examples/gpt4all/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/gpt4all> |
+| `grok-xai` | [`code-examples/grok-xai/`](../free-llm-com/code-examples/grok-xai/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/grok-xai> |
+| `groq-cloud` | [`code-examples/groq-cloud/`](../free-llm-com/code-examples/groq-cloud/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/groq-cloud> |
+| `hackrouter` | [`code-examples/hackrouter/`](../free-llm-com/code-examples/hackrouter/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/hackrouter> |
+| `heli` | [`code-examples/heli/`](../free-llm-com/code-examples/heli/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/heli> |
+| `hetzner-inference` | [`code-examples/hetzner-inference/`](../free-llm-com/code-examples/hetzner-inference/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/hetzner-inference> |
+| `hpc-ai` | [`code-examples/hpc-ai/`](../free-llm-com/code-examples/hpc-ai/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/hpc-ai> |
+| `huggingface-inference` | [`code-examples/huggingface-inference/`](../free-llm-com/code-examples/huggingface-inference/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/huggingface-inference> |
+| `hyperbolic` | [`code-examples/hyperbolic/`](../free-llm-com/code-examples/hyperbolic/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/hyperbolic> |
+| `ibm-watsonx` | [`code-examples/ibm-watsonx/`](../free-llm-com/code-examples/ibm-watsonx/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/ibm-watsonx> |
+| `iflytek-spark` | [`code-examples/iflytek-spark/`](../free-llm-com/code-examples/iflytek-spark/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/iflytek-spark> |
+| `inception-labs` | [`code-examples/inception-labs/`](../free-llm-com/code-examples/inception-labs/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/inception-labs> |
+| `inferaft` | [`code-examples/inferaft/`](../free-llm-com/code-examples/inferaft/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/inferaft> |
+| `inferbase` | [`code-examples/inferbase/`](../free-llm-com/code-examples/inferbase/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/inferbase> |
+| `infercom` | [`code-examples/infercom/`](../free-llm-com/code-examples/infercom/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/infercom> |
+| `inference-net` | [`code-examples/inference-net/`](../free-llm-com/code-examples/inference-net/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/inference-net> |
+| `inpherio` | [`code-examples/inpherio/`](../free-llm-com/code-examples/inpherio/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/inpherio> |
+| `iteracompute` | [`code-examples/iteracompute/`](../free-llm-com/code-examples/iteracompute/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/iteracompute> |
+| `jan-ai` | [`code-examples/jan-ai/`](../free-llm-com/code-examples/jan-ai/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/jan-ai> |
+| `jina-ai` | [`code-examples/jina-ai/`](../free-llm-com/code-examples/jina-ai/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/jina-ai> |
+| `kado` | [`code-examples/kado/`](../free-llm-com/code-examples/kado/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/kado> |
+| `kilo-gateway` | [`code-examples/kilo-gateway/`](../free-llm-com/code-examples/kilo-gateway/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/kilo-gateway> |
+| `kiosapi` | [`code-examples/kiosapi/`](../free-llm-com/code-examples/kiosapi/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/kiosapi> |
+| `kluster-ai` | [`code-examples/kluster-ai/`](../free-llm-com/code-examples/kluster-ai/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/kluster-ai> |
+| `koboldcpp` | [`code-examples/koboldcpp/`](../free-llm-com/code-examples/koboldcpp/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/koboldcpp> |
+| `krafton-raon` | [`code-examples/krafton-raon/`](../free-llm-com/code-examples/krafton-raon/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/krafton-raon> |
+| `lepton-ai` | [`code-examples/lepton-ai/`](../free-llm-com/code-examples/lepton-ai/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/lepton-ai> |
+| `liquid-ai` | [`code-examples/liquid-ai/`](../free-llm-com/code-examples/liquid-ai/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/liquid-ai> |
+| `llama-cpp` | [`code-examples/llama-cpp/`](../free-llm-com/code-examples/llama-cpp/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/llama-cpp> |
+| `llamafile` | [`code-examples/llamafile/`](../free-llm-com/code-examples/llamafile/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/llamafile> |
+| `llm-kiwi` | [`code-examples/llm-kiwi/`](../free-llm-com/code-examples/llm-kiwi/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/llm-kiwi> |
+| `llm7-io` | [`code-examples/llm7-io/`](../free-llm-com/code-examples/llm7-io/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/llm7-io> |
+| `llmtr` | [`code-examples/llmtr/`](../free-llm-com/code-examples/llmtr/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/llmtr> |
+| `lm-studio` | [`code-examples/lm-studio/`](../free-llm-com/code-examples/lm-studio/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/lm-studio> |
+| `meganova` | [`code-examples/meganova/`](../free-llm-com/code-examples/meganova/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/meganova> |
+| `mistral-ai` | [`code-examples/mistral-ai/`](../free-llm-com/code-examples/mistral-ai/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/mistral-ai> |
+| `mixlayer` | [`code-examples/mixlayer/`](../free-llm-com/code-examples/mixlayer/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/mixlayer> |
+| `moark` | [`code-examples/moark/`](../free-llm-com/code-examples/moark/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/moark> |
+| `modelscope` | [`code-examples/modelscope/`](../free-llm-com/code-examples/modelscope/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/modelscope> |
+| `munito-ai` | [`code-examples/munito-ai/`](../free-llm-com/code-examples/munito-ai/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/munito-ai> |
+| `nebius` | [`code-examples/nebius/`](../free-llm-com/code-examples/nebius/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/nebius> |
+| `nous-portal` | [`code-examples/nous-portal/`](../free-llm-com/code-examples/nous-portal/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/nous-portal> |
+| `novita-ai` | [`code-examples/novita-ai/`](../free-llm-com/code-examples/novita-ai/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/novita-ai> |
+| `nscale` | [`code-examples/nscale/`](../free-llm-com/code-examples/nscale/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/nscale> |
+| `nvidia-nim` | [`code-examples/nvidia-nim/`](../free-llm-com/code-examples/nvidia-nim/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/nvidia-nim> |
+| `oaklm` | [`code-examples/oaklm/`](../free-llm-com/code-examples/oaklm/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/oaklm> |
+| `ollama` | [`code-examples/ollama/`](../free-llm-com/code-examples/ollama/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/ollama> |
+| `ollama-cloud` | [`code-examples/ollama-cloud/`](../free-llm-com/code-examples/ollama-cloud/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/ollama-cloud> |
+| `onomeo` | [`code-examples/onomeo/`](../free-llm-com/code-examples/onomeo/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/onomeo> |
+| `openrouter` | [`code-examples/openrouter/`](../free-llm-com/code-examples/openrouter/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/openrouter> |
+| `opentyphoon` | [`code-examples/opentyphoon/`](../free-llm-com/code-examples/opentyphoon/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/opentyphoon> |
+| `orcarouter` | [`code-examples/orcarouter/`](../free-llm-com/code-examples/orcarouter/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/orcarouter> |
+| `ovh-ai` | [`code-examples/ovh-ai/`](../free-llm-com/code-examples/ovh-ai/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/ovh-ai> |
+| `plugsky` | [`code-examples/plugsky/`](../free-llm-com/code-examples/plugsky/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/plugsky> |
+| `poixe-aipoixe-ai` | [`code-examples/poixe-aipoixe-ai/`](../free-llm-com/code-examples/poixe-aipoixe-ai/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/poixe-aipoixe-ai> |
+| `pollinations-ai` | [`code-examples/pollinations-ai/`](../free-llm-com/code-examples/pollinations-ai/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/pollinations-ai> |
+| `public-ai` | [`code-examples/public-ai/`](../free-llm-com/code-examples/public-ai/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/public-ai> |
+| `qwen-alibaba` | [`code-examples/qwen-alibaba/`](../free-llm-com/code-examples/qwen-alibaba/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/qwen-alibaba> |
+| `regolo-ai` | [`code-examples/regolo-ai/`](../free-llm-com/code-examples/regolo-ai/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/regolo-ai> |
+| `replicate` | [`code-examples/replicate/`](../free-llm-com/code-examples/replicate/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/replicate> |
+| `requesty` | [`code-examples/requesty/`](../free-llm-com/code-examples/requesty/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/requesty> |
+| `routeway` | [`code-examples/routeway/`](../free-llm-com/code-examples/routeway/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/routeway> |
+| `runcrate` | [`code-examples/runcrate/`](../free-llm-com/code-examples/runcrate/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/runcrate> |
+| `sail-research` | [`code-examples/sail-research/`](../free-llm-com/code-examples/sail-research/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/sail-research> |
+| `sambanova` | [`code-examples/sambanova/`](../free-llm-com/code-examples/sambanova/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/sambanova> |
+| `sarvam-ai` | [`code-examples/sarvam-ai/`](../free-llm-com/code-examples/sarvam-ai/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/sarvam-ai> |
+| `scaleway` | [`code-examples/scaleway/`](../free-llm-com/code-examples/scaleway/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/scaleway> |
+| `sea-lion` | [`code-examples/sea-lion/`](../free-llm-com/code-examples/sea-lion/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/sea-lion> |
+| `sensenova` | [`code-examples/sensenova/`](../free-llm-com/code-examples/sensenova/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/sensenova> |
+| `siliconflow` | [`code-examples/siliconflow/`](../free-llm-com/code-examples/siliconflow/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/siliconflow> |
+| `simplellm` | [`code-examples/simplellm/`](../free-llm-com/code-examples/simplellm/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/simplellm> |
+| `supertoken` | [`code-examples/supertoken/`](../free-llm-com/code-examples/supertoken/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/supertoken> |
+| `tencent-tokenhub` | [`code-examples/tencent-tokenhub/`](../free-llm-com/code-examples/tencent-tokenhub/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/tencent-tokenhub> |
+| `tensornet-app` | [`code-examples/tensornet-app/`](../free-llm-com/code-examples/tensornet-app/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/tensornet-app> |
+| `text-generation-webui` | [`code-examples/text-generation-webui/`](../free-llm-com/code-examples/text-generation-webui/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/text-generation-webui> |
+| `together-ai` | [`code-examples/together-ai/`](../free-llm-com/code-examples/together-ai/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/together-ai> |
+| `token-harbor` | [`code-examples/token-harbor/`](../free-llm-com/code-examples/token-harbor/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/token-harbor> |
+| `uncensoredlabs` | [`code-examples/uncensoredlabs/`](../free-llm-com/code-examples/uncensoredlabs/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/uncensoredlabs> |
+| `upstage` | [`code-examples/upstage/`](../free-llm-com/code-examples/upstage/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/upstage> |
+| `vaaya` | [`code-examples/vaaya/`](../free-llm-com/code-examples/vaaya/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/vaaya> |
+| `venice-ai` | [`code-examples/venice-ai/`](../free-llm-com/code-examples/venice-ai/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/venice-ai> |
+| `vercel-ai-gateway` | [`code-examples/vercel-ai-gateway/`](../free-llm-com/code-examples/vercel-ai-gateway/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/vercel-ai-gateway> |
+| `vertex-ai-express` | [`code-examples/vertex-ai-express/`](../free-llm-com/code-examples/vertex-ai-express/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/vertex-ai-express> |
+| `vlm-run` | [`code-examples/vlm-run/`](../free-llm-com/code-examples/vlm-run/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/vlm-run> |
+| `volcengine-ark` | [`code-examples/volcengine-ark/`](../free-llm-com/code-examples/volcengine-ark/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/volcengine-ark> |
+| `voyage-ai` | [`code-examples/voyage-ai/`](../free-llm-com/code-examples/voyage-ai/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/voyage-ai> |
+| `yi-ai` | [`code-examples/yi-ai/`](../free-llm-com/code-examples/yi-ai/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/yi-ai> |
+| `z-ai` | [`code-examples/z-ai/`](../free-llm-com/code-examples/z-ai/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/z-ai> |
+| `zhipu-bigmodel` | [`code-examples/zhipu-bigmodel/`](../free-llm-com/code-examples/zhipu-bigmodel/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/zhipu-bigmodel> |
+| `zro` | [`code-examples/zro/`](../free-llm-com/code-examples/zro/) | <https://github.com/nejib1/Free-LLM/tree/main/code-examples/zro> |

@@ -20,10 +20,10 @@ against 31 providers / 492 models on freellm.net) and its own router. The two si
 - `apps/` — 10 small free-LLM apps (chat with PDF, research agent, Telegram bot, code review, commit message, YouTube summary, voice notes, web chat, news digest, text-to-JSON).
 - `skills/free-llm-apis/SKILL.md` — Agent Skill for Claude and other agents.
 - `FREE-TIER-CHANGELOG.md` — every free tier that started or ended, by date.
+- `code-examples/` — per-provider example folders (131 folders: Python/JS/curl snippets + `frameworks/`), vendored 2026-12-29 from the same imported commit `8491f5c` as PR #3 (see fork-work README).
 - `LICENSE` — the MIT license from the source repo.
 
 ## Not imported (available in the source repo)
 
 - `router/` — the Free-LLM Router (Node.js program with its own tests and installer). Not copied because it is an application with its own release process.
-- `code-examples/` — ~130 provider and tool folders (about 650 files). Link to them rather than copy.
 - Localized READMEs and `CHANGELOG.md` for the router.
