@@ -156,10 +156,15 @@
         2026-12-13 snapshot while upstream moved on.
       </p>
       <p>
-        <strong>Fix (prepared in this repo, run locally):</strong> every commit on fork <code>main</code> is bot/upstream content
+        <strong>Fix (prepared in this repo):</strong> every commit on fork <code>main</code> is bot/upstream content
         (273 bot + 1 upstream-maintainer commits, zero fork-owner commits), so resetting fork <code>main</code> to
-        <code>upstream/main</code> loses nothing. Run <code>fork-work/scripts/resync-fork-from-upstream.sh --apply</code> locally,
-        keep <code>main</code> a pure upstream mirror afterwards, and put all fork work in <code>fork-work/</code> —
+        <code>upstream/main</code> loses nothing. Three ways to run it — pick one: <strong>(A) fully click-driven:</strong>
+        after this PR merges, Repo → <em>Actions</em> tab → “Resync fork from upstream” → <em>Run workflow</em>
+        (mode <code>dry_run</code> first, then <code>apply</code> + type <code>RESET_MAIN_TO_UPSTREAM</code>);
+        <strong>(B)</strong> double-click <code>fork-work/scripts/run-resync-Windows.bat</code> /
+        <code>run-resync-macOS.command</code> inside a local clone; <strong>(C)</strong> run
+        <code>fork-work/scripts/resync-fork-from-upstream.sh --apply</code> in any terminal.
+        Keep <code>main</code> a pure upstream mirror afterwards and put all fork work in <code>fork-work/</code> —
         the daily bot only regenerates the root READMEs / STATUS.md / status.json, so additive files there
         can never block a sync again. Full details: <code>fork-work/README.md</code>.
       </p>

@@ -62,7 +62,8 @@ updates. Run `scripts/check-sync-blockers.sh` before committing to catch this.
 | `STATUS.md`, `status.json` | Upstream bot | Provider health snapshot; spine of the unified dataset |
 | `assets/provider-logos-marquee.svg` | Upstream bot | Logo marquee used in READMEs |
 | `code-examples/claude-code.md`, `codex.md`, `cursor.md` | Upstream | Tool setup guides |
-| `CONTRIBUTING.md`, `LICENSE`, `.github/FUNDING.yml`, `.github/ISSUE_TEMPLATE/*`, `.github/PULL_REQUEST_TEMPLATE.md` | Upstream repo | Community files (no `.github/workflows/` in either repo — the bot pushes from outside) |
+| `CONTRIBUTING.md`, `LICENSE`, `.github/FUNDING.yml`, `.github/ISSUE_TEMPLATE/*`, `.github/PULL_REQUEST_TEMPLATE.md` | Upstream repo | Community files (the bot pushes from outside GitHub Actions — upstream has no workflows) |
+| `.github/workflows/resync-fork.yml` | **Fork exception** (only root addition) | Click-to-run resync (§1A). GitHub only discovers workflows at this exact path on `main`, and the bot's file list never includes `.github/workflows/`, so it cannot block a sync; the workflow restores itself after a reset. |
 
 ---
 
