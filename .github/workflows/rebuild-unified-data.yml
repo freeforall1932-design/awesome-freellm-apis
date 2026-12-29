@@ -1,0 +1,70 @@
+# Click-to-run rebuild of the unified website dataset — no terminal needed.
+#
+# HOW TO RUN (after this file exists on the default branch `main`):
+#   GitHub repo -> "Actions" tab -> "Rebuild unified website data" ->
+#   "Run workflow" -> green Run button.
+#
+# WHAT IT DOES:
+#   Runs fork-work/scripts/build-unified-data.py against the current main
+#   (so: repo-root status.json synced from freellm.net + the free-llm.com
+#   catalog snapshot in fork-work/research/_sources/) and commits the three
+#   regenerated files straight to main:
+#     fork-work/website/data.js, fork-work/website/data/providers.json,
+#     fork-work/research/provider-overlap.md
+#   If nothing changed, it exits without committing.
+#
+# WHEN TO USE: after any normal "Sync fork" update (or after resyncing), so
+# the website catalogue picks up upstream's newest status.json. This file
+# lives at the repo root because GitHub only discovers workflows in
+# .github/workflows/ on the default branch (see fork-work/README.md §2).
+name: Rebuild unified website data
+
+"on":
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rebuild-unified-data
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out fork main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Run builder and commit regenerated data
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          python3 fork-work/scripts/build-unified-data.py
+
+          git add fork-work/website/data.js \
+                  fork-work/website/data/providers.json \
+                  fork-work/research/provider-overlap.md
+
+          if git diff --cached --quiet; then
+            echo "No changes — unified dataset already up to date."
+            exit 0
+          fi
+
+          git commit -m "data: rebuild unified website dataset [skip ci]"
+          git push origin HEAD:main
+
+          {
+            echo "## Unified dataset rebuilt"
+            if command -v jq >/dev/null 2>&1; then
+              jq -r '"- Unified providers: \(.meta.stats.unified_providers) (in both: \(.meta.stats.matched), repo-only: \(.meta.stats.repo_only), free-llm.com-only: \(.meta.stats.free_llm_com_only))"' \
+                fork-work/website/data/providers.json
+            fi
+            echo "- Committed regenerated data.js / data/providers.json / provider-overlap.md to main."
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "Done — website data rebuilt and committed to main."

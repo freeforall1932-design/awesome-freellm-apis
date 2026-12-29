@@ -1,0 +1,123 @@
+# Click-to-run fork resync — no terminal needed.
+#
+# HOW TO RUN (after this file exists on the default branch `main`):
+#   GitHub repo -> "Actions" tab -> "Resync fork from upstream" ->
+#   "Run workflow" -> choose mode -> type the confirmation -> green Run button.
+#
+# WHY THIS FILE LIVES AT THE REPO ROOT (the one exception to fork-work/):
+#   GitHub only discovers workflows in .github/workflows/ on the default
+#   branch. A workflow_dispatch button cannot live under fork-work/, so this
+#   single additive file sits at the root. The upstream sync bot never touches
+#   .github/workflows/ (its file list is READMEs/STATUS/status.json only), and
+#   the apply step below restores this file after the reset — so it can never
+#   block an upstream sync.
+#
+# WHAT "apply" DOES (same as scripts/resync-fork-from-upstream.sh --apply):
+#   1. Pushes a backup branch of the current main (nothing is lost).
+#   2. Resets main to upstream/main (fixes the "no common ancestor" block).
+#   3. Restores fork/ + this workflow from the backup as one additive commit,
+#      so fork work survives and the history is related again afterwards.
+name: Resync fork from upstream
+
+"on":
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry_run = only print the plan (safe) · apply = actually reset main"
+        required: true
+        type: choice
+        default: dry_run
+        options:
+          - dry_run
+          - apply
+      confirm:
+        description: "For apply, type exactly: RESET_MAIN_TO_UPSTREAM"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: resync-fork
+  cancel-in-progress: false
+
+jobs:
+  resync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out fork main (full history)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Resync main to upstream (backup first)
+        env:
+          MODE: ${{ inputs.mode }}
+          CONFIRM: ${{ inputs.confirm }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git remote add upstream https://github.com/open-free-llm-api/awesome-freellm-apis.git 2>/dev/null \
+            || git remote set-url upstream https://github.com/open-free-llm-api/awesome-freellm-apis.git
+          git fetch --no-tags upstream main
+
+          echo "Fork main tip:     $(git rev-parse --short HEAD)"
+          echo "Upstream tip:      $(git rev-parse --short upstream/main)"
+          echo "Commits only here: $(git rev-list --count HEAD ^upstream/main || echo '?')"
+          echo "Commits upstream:  $(git rev-list --count upstream/main ^HEAD || echo '?')"
+
+          if [ "$MODE" != "apply" ]; then
+            echo ""
+            echo "DRY RUN — nothing was changed."
+            echo "Plan for apply mode:"
+            echo "  1. Push backup branch backup-before-resync-<timestamp> (current main, fully preserved)"
+            echo "  2. Reset main to upstream/main (this unblocks 'Sync fork')"
+            echo "  3. Restore fork-work/ and this workflow from the backup as one additive commit"
+            echo "  4. Force-push main with --force-with-lease"
+            {
+              echo "## Dry run summary"
+              echo "- Fork main: \`$(git rev-parse --short HEAD)\`"
+              echo "- Upstream: \`$(git rev-parse --short upstream/main)\`"
+              echo "- Re-run with mode=apply and confirm=RESET_MAIN_TO_UPSTREAM to execute."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          if [ "$CONFIRM" != "RESET_MAIN_TO_UPSTREAM" ]; then
+            echo "ERROR: apply mode requires typing RESET_MAIN_TO_UPSTREAM in the confirm box." >&2
+            exit 1
+          fi
+
+          BACKUP="backup-before-resync-$(date -u +%Y%m%d-%H%M%S)"
+          git branch "$BACKUP" HEAD
+          git push origin "refs/heads/$BACKUP"
+          echo "Backup branch pushed: $BACKUP"
+
+          git reset --hard upstream/main
+
+          # Restore fork additions (files only) from the backup — disjoint from
+          # every bot-owned file, so future upstream syncs merge cleanly.
+          git checkout "$BACKUP" -- fork-work .github/workflows/resync-fork.yml
+          if git diff --cached --quiet; then
+            echo "Nothing to restore (no fork additions found in backup)."
+          else
+            git commit -m "fork-work: restore fork additions after upstream resync [skip ci]"
+          fi
+
+          git push --force-with-lease origin HEAD:main
+
+          {
+            echo "## Resync complete"
+            echo "- Backup branch: \`$BACKUP\` (delete it later once satisfied)"
+            echo "- main now = upstream/main + restored fork-work/ (related history — 'Sync fork' works again)"
+            if [ "${REBUILD:-true}" = "true" ]; then
+              echo "- Unified website data was rebuilt from upstream's new status.json and included in the restore commit."
+            else
+              echo "- Rebuild was off: run the 'Rebuild unified website data' workflow to refresh the catalogue."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "Done. Fork main now mirrors upstream history again."
