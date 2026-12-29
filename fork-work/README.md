@@ -42,7 +42,7 @@ bash fork-work/scripts/resync-fork-from-upstream.sh --apply    # reset fork main
 The script adds the `upstream` remote, saves a `backup-before-resync-<date>`
 branch, resets `main` to `upstream/main` and force-pushes with
 `--force-with-lease`. Afterwards “Sync fork” works again — **provided `main`
-stays a pure upstream mirror** (no direct bot/hand commits on fork `main%`),
+stays a pure upstream mirror** (no direct bot/hand commits on fork `main`),
 which is what the folder rule below guarantees.
 
 > Alternative: delete the fork and re-fork from upstream, then copy this
